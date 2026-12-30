@@ -1,0 +1,20 @@
+Gift for my mom|relationship=mother
+He likes cycling|likes=cycling
+under $50|max=5000
+I need it tomorrow|deadline=2026-12-31
+No tech|excluded=technology
+Birthday for my dad|occasion=birthday relationship=father
+She hates makeup|dislikes=makeup
+Budget $20 >> Actually make that $80|max=8000
+She loves drawing >> remove drawing|likes=-
+For my son >> switch to my wife|relationship=wife likes=-
+She has everything|owned=unspecified
+He already owns a tent|owned=tent
+She loves cooking >> He likes coffee|likes=cooking,coffee
+I want gardening supplies|requested=gardening
+Something viral|trend=true
+A practical treat|style=practical
+Urgent gift|question=delivery
+Budget $50 >> reset|max=-
+She likes gardening but hates camping|likes=gardening dislikes=camping
+Between $20 and $60|min=2000 max=6000

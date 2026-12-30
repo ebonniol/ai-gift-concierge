@@ -119,9 +119,33 @@ def demo() -> list[dict]:
     names = ["Portable mini projector", "Baking spatula", "Ceramic planter", "Chess set",
              "Science kit", "Watercolor palette", "Camping tent", "Photo frame",
              "Lipstick", "Wallet", "Reading blanket", "Yoga mat"]
-    return [make("synthetic", str(i), name, price, "", {"simulated_price_minor": price})
+    original = [make("synthetic", str(i), name, price, "", {"simulated_price_minor": price})
             for i, (name, price) in enumerate(zip(names, [8900, 990, 2100, 3400, 2800, 1650,
                                                           10500, 1800, 1200, 2900, 4400, 2300]))]
+
+
+    # Preserve the original IDs and add nineteen designs per branch.
+    groups = [
+        "Bluetooth speakers|Studio headphones|Pocket camera|Smartwatch|Mini projector",
+        "Kitchen scale|Silicone spatula|Cast iron skillet|Baking mat|Countertop blender",
+        "Balcony planter|Watering can|Garden tools set|Flower pot|Gardening gloves",
+        "Chess board|Map puzzle|Card game|Board game|Wooden puzzle",
+        "Science kit|Flash cards|Poetry book|Mystery novel|Learning journal",
+        "Watercolor set|Sketchbook|Knitting kit|Embroidery hoop|Sewing case",
+        "Travel organizer|Day backpack|Camping lantern|Hiking poles|Sleeping bag",
+        "Photo frame|Keepsake box|Personalized notebook|Scrapbook|Novelty mug",
+        "Makeup brush|Cosmetics pouch|Makeup mirror|Lipstick case|Beauty organizer",
+        "Wallet|Handbag|Jewelry case|Running shoes|Cotton shirt",
+        "Decorative vase|Woven blanket|Reading pillow|Scented candle|Area rug",
+        "Yoga block|Fitness journal|Tennis bag|Soccer ball|Cycling gloves",
+    ]
+    for root, group in enumerate(groups):
+        for j in range(19):
+            title = ["Dawn", "Coastal", "Forest", "Midnight"][j//5] + " " + group.split("|")[j%5]
+            price = 800 + (root*43 + j*17) % 145 * 100
+            original.append(make("synthetic", f"design-{root}-{j}", title, price, "",
+                                 {"simulated_price_minor": price}))
+    return original
 
 
 def unique(rows: list[dict], audit: Counter):

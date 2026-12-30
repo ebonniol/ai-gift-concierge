@@ -1,6 +1,6 @@
 # AI Gift Concierge working agreement
 
-Before starting each phase, read PROJECT_SPEC.md, PROGRESS.md, DECISIONS.md and LIMITATIONS.md. Confirm the approved phase against the latest owner instructions. Phase 1 data foundations are authorized. Stop before Phase 2, recommendation modeling, application workflows or AI integration until approved.
+Before starting each phase, read PROJECT_SPEC.md, PROGRESS.md, DECISIONS.md and LIMITATIONS.md. Confirm the approved phase against the latest owner instructions. Phase 2 local conversational extraction is authorized. Stop before Phase 3, swipe learning, live providers or retail workflows until approved. Keep private reviews and conversations out of Git. Preserve evaluation split boundaries.
 
 Work in this repository alone. Preserve historical team attribution and the original retail identity requirement. Never push, publish, deploy, send artifacts externally or activate paid services without explicit permission. Never scrape Walmart or bypass access controls. Check rights before acquiring or displaying data. Keep credentials server-side and private files out of Git.
 

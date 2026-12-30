@@ -9,3 +9,7 @@
 | Consenting shoppers, separately recipients | Shortlist usefulness, completion, interactions, subsequent regret and direct satisfaction | Distinguish shopper confidence from recipient outcomes. Check exposure by category and price band |
 
 Predefine stopping thresholds on validation runs. Test confidence calibration and diversity against relevance on untouched cases. No performance claims yet.
+
+## Phase 2 local measurement
+
+Use tests/development.txt for development and tests/heldout.txt for separate evaluation. Each line contains a story with turns separated by >> and a pipe followed by expected final fields. See the [measured report](../../outputs/reports/phase2_evaluation_report.md). Preserve this version and create a fresh blind split before using observed failures for optimization.

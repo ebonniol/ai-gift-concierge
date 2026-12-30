@@ -2,7 +2,7 @@
 
 A mobile-first gift decision aid by Eloy Bonniol. This independent redevelopment follows a [two-day Walmart case competition team prototype](https://github.com/ebonniol/Walmart-Case-Competition). The original work belongs to that team. This project uses a fresh architecture and a fictional retail concept. It has no official Walmart affiliation.
 
-**Phase 1 data foundations implemented.** The application remains a placeholder and health API. See [specification](PROJECT_SPEC.md), [status](PROGRESS.md) and [handoff](outputs/reports/phase1_handoff.md).
+**Phase 2 implemented locally.** Test typed gift requests and inspect extracted preferences and constraints. See [specification](PROJECT_SPEC.md), [status](PROGRESS.md) and [handoff](outputs/reports/phase2_handoff.md).
 
 ## Reproduce locally
 
@@ -30,7 +30,7 @@ try {
 }
 ```
 
-Expected results are two pytest passes, one Vitest pass, a production build, two 200 responses and `{"status":"ok"}`. The smoke check starts and stops both processes. For interactive use, run the following in separate terminals and stop each with Ctrl+C.
+Expected results are 22 pytest passes, one Vitest pass, a production build, two 200 responses and `{"status":"ok"}`. The smoke check starts and stops both processes. For interactive use, run the following in separate terminals and stop each with Ctrl+C.
 
 ```powershell
 npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --port 15173 --strictPort
@@ -82,4 +82,24 @@ $p = '.\.venv\Scripts\python.exe'
 
 If automated access fails, open the [PromptCloud dataset](https://www.kaggle.com/datasets/promptcloud/walmart-product-data-2019), confirm CC0 and use Download with an authorized session if needed. Extract home/sdf/marketing_sample_for_walmart_com-ecommerce__20191201_20191231__30k_data.csv from the ZIP. Save as data/raw/promptcloud.csv. Verify with Get-FileHash data/raw/promptcloud.csv against the [audit](outputs/reports/phase1_data_audit.md). Stop on changed license or snapshot. Skip scripts.acquire and resume with scripts.catalog.
 
-Keep historical.json, audit.json, review.json, blind_review.json, synthetic_trends.json and comparison.json under ignored data/processed. The audit expects the documented snapshot. Copy the blind worksheet before entering labels because regeneration replaces it. Only data/fixtures/demo.json is the 12-product demo. See [trend contract](outputs/reports/phase1_trend_feasibility.md) before validating any permitted JSON. No social account or API key is needed.
+Keep historical.json, audit.json, review.json, blind_review.json, synthetic_trends.json and comparison.json under ignored data/processed. The audit expects the documented snapshot. Copy the blind worksheet before entering labels because regeneration replaces it. Only data/fixtures/demo.json is the 240-product fictional demo. See [trend contract](outputs/reports/phase1_trend_feasibility.md) before validating any permitted JSON. No social account or API key is needed.
+
+## Conversation console
+
+From the repository root run these in separate PowerShell terminals after environment setup.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 18080
+npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --port 15173 --strictPort
+~~~
+
+Open http://127.0.0.1:15173/ and try "My dad loves cycling and coffee", "Around $60", then "Avoid cycling equipment". Inspect the constraints and expand the result. Reset clears server state for the current token. Use fictional data. Stop both servers with Ctrl+C. The Vite development proxy forwards /api to port 18080. A static production build would need a separate same-origin proxy.
+
+Optional dictation may use external browser speech services. Review the consent message before starting. Transcripts are editable and only sent to the app on submission.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m scripts.closeout
+.\.venv\Scripts\python.exe -m scripts.evaluate
+~~~
+
+The first command regenerates the fictional demo and local eligibility sidecar, and compares the private worksheet when available. Run after scripts.catalog for historical flags. The second regenerates both evaluation reports. See [API and closeout](outputs/reports/phase2_implementation_report.md), [method](outputs/reports/phase2_extraction_methodology.md) and [evaluation](outputs/reports/phase2_evaluation_report.md).

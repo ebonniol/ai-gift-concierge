@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title">
+<title id="title">Conversation processing and clarification loop</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#146a65"/></marker></defs>
+<rect width="960" height="640" fill="#f4f8f6"/>
+<g font-family="Arial,sans-serif" fill="#17354a">
+<text x="48" y="54" font-weight="bold" font-size="28">Gift discovery / one conversation turn</text>
+<text x="48" y="84" font-size="16">Local development workflow · recipient changes clear the active context</text>
+<g transform="translate(48 116)"><rect width="494" height="88" rx="10" fill="white" stroke="#bed6ce"/><text x="20" y="34" font-size="20" font-weight="bold">01    Shopper input</text><text x="20" y="63" font-size="16">Typed message or edited dictation</text><path d="M247 88v31" stroke="#146a65" stroke-width="2" marker-end="url(#arrow)"/></g>
+<g transform="translate(48 236)"><rect width="494" height="88" rx="10" fill="white" stroke="#bed6ce"/><text x="20" y="34" font-size="20" font-weight="bold">02    Extract intent</text><text x="20" y="63" font-size="16">Rules by default · validated provider or fallback</text><path d="M247 88v31" stroke="#146a65" stroke-width="2" marker-end="url(#arrow)"/></g>
+<g transform="translate(48 356)"><rect width="494" height="88" rx="10" fill="white" stroke="#bed6ce"/><text x="20" y="34" font-size="20" font-weight="bold">03    Structure preferences</text><text x="20" y="63" font-size="16">Candidate facts separate from temporary limits</text><path d="M247 88v31" stroke="#146a65" stroke-width="2" marker-end="url(#arrow)"/></g>
+<g transform="translate(48 476)"><rect width="494" height="88" rx="10" fill="white" stroke="#bed6ce"/><text x="20" y="34" font-size="20" font-weight="bold">04    Validate constraints</text><text x="20" y="63" font-size="16">Check budget, deadline, conflicts and missing details</text></g>
+<rect x="640" y="236" width="274" height="110" rx="10" fill="#fce7c6"/>
+<rect x="640" y="465" width="274" height="110" rx="10" fill="#146a65"/>
+<g text-anchor="middle"><text x="777" y="277" font-size="20" font-weight="bold">Ask one question</text><text x="777" y="309" font-size="16">Allow optional skips</text>
+<text x="777" y="507" font-size="20" fill="white" font-weight="bold">Request snapshot</text><text x="777" y="539" fill="white" font-size="16">Ready for future retrieval</text></g>
+<path d="M542 520H639 M542 496H587V291H639 M777 236V160H543" fill="none" stroke="#146a65" stroke-width="2" marker-end="url(#arrow)" marker-mid="url(#arrow)"/>
+<text x="48" y="610" font-size="16">Phase 2 · No persistent profile updates, live model calls or recommendations</text></g></svg>

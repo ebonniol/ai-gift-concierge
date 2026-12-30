@@ -9,3 +9,9 @@
 ## Phase 1
 
 The [historical audit](outputs/reports/phase1_data_audit.md) covers two calendar days. Prices are historical, currency is inferred and parent variants remain unknown. The slice includes potentially inappropriate gifts. No safety filter or independent human evaluation has been completed. Real content remains local. UCI is a partial single-day sample, Amazon is documentation-only and all social scenarios are simulated. Manual validation cannot confer provider permissions.
+
+## Phase 2
+
+The private review is AI-assisted unless independently confirmed. Rules miss some synonyms, names, spelling, negations, relative dates and free-form amounts. An unrecognized implicit recipient change can retain context. Explicitly reset for a different recipient. A category match alone does not establish suitability. Historical listings remain gated.
+
+The development token grants access to its session. Use local fictional tests only. No expiry, durable storage, cross-device continuity or production authentication. Reset or stop the process to clear state. The provider is mock-tested only. Browser speech may use third parties. No microphone or mobile-device validation. The synthetic benchmark uses partial annotations and cannot establish production accuracy.

@@ -1,0 +1,100 @@
+Need a birthday surprise for my mum. She likes painting and tea.|relationship=mother occasion=birthday likes=painting,tea
+Dad's into fishing and camping, budget $85.|relationship=father likes=fishing,camping max=8500
+For my bestie, who loves makeup|relationship=friend likes=makeup
+My colleague is graduating soon|relationship=coworker occasion=graduation question=delivery
+Christmas for grandma under $42|relationship=grandmother occasion=christmas max=4200
+An anniversary gift for my partner, something romantic|relationship=partner occasion=anniversary style=romantic
+A wedding present for my cousin|relationship=cousin occasion=wedding
+Housewarming for my sister. She likes candles.|relationship=sister occasion=housewarming likes=candles
+Something for my brother who likes games and gaming|relationship=brother likes=games,gaming
+Looking for a treat for my nephew|relationship=nephew
+My aunt is turning 65. She loves yoga|relationship=aunt age=65 likes=yoga
+Something funny for my uncle|relationship=uncle style=funny
+My daughter is 12 and loves puzzles|relationship=daughter age=12 likes=puzzles
+My 8-year-old son likes soccer|relationship=son age=8 likes=soccer
+My friend named Clara loves pottery|relationship=friend name=Clara likes=pottery
+A present for Mia who loves fashion|name=Mia likes=fashion
+My coworker likes baking and coffee, graduation|relationship=coworker likes=baking,coffee occasion=graduation
+Looking for trending gift ideas for my girlfriend|relationship=girlfriend trend=true
+Viral picks for a teacher|relationship=teacher trend=true
+My boyfriend wants something personalized|relationship=boyfriend style=personalized
+Hi there|likes=- max=- question=budget
+I'm not sure what she'd like|likes=- question=budget
+Honestly no idea, about $25|max=2500 likes=- question=-
+Whatever works for $10|max=1000
+help pls|question=budget relationship=-
+Show me electronics|requested=electronics
+Only kitchen items, thanks|requested=kitchen
+Find me a chess set|requested=chess
+She's really into hiking lately|likes=hiking
+He digs cookin and gardning|likes=cooking,gardening
+My nana loves jewellery|relationship=grandmother likes=jewelry
+Loves photograpy and running|likes=photography,running
+Into cycling, drawing, knitting and books|likes=cycling,drawing,knitting,books
+She loves rock climbing|likes=climbing
+He reads sci-fi|likes=reading
+Nothing involving technology.|excluded=technology likes=-
+Avoid jewelry and perfume|excluded=jewelry,perfume likes=-
+No electronics please|excluded=electronics
+She dislikes puzzles but loves chess|dislikes=puzzles likes=chess
+He hates fitness gear|dislikes=fitness likes=-
+I don't want cycling equipment|excluded=cycling likes=-
+Not into sports|dislikes=sports
+No books, just tea|excluded=books likes=tea
+She doesn't like baking|dislikes=baking
+She cannot stand coffee|dislikes=coffee
+Without candles please|excluded=candles
+He loves travel and hates camping|likes=travel dislikes=camping
+She likes tea but dislikes tea|question=conflict
+Only books but no books|question=conflict
+No viral ideas|trend=false
+Under $19.99|max=1999
+Keep it around 75 dollars|max=7500
+Between $30 and $90 please|min=3000 max=9000
+From 10 to 40 bucks|min=1000 max=4000
+Budget is $1,200|max=120000
+I'd spend fifty dollars|max=5000
+Can we do 45 bucks?|max=4500
+At least $25|min=2500 max=-
+Budget $80 or $65|question=amount
+Between $75 and $35|question=amount
+Need it by next Friday|deadline=2027-01-01
+Delivery by tomorrow|deadline=2026-12-31
+Need this before the weekend|deadline=2027-01-01
+By Monday at the latest|deadline=2027-01-04
+In 3 days it has to be here|deadline=2027-01-02
+Need it today|deadline=2026-12-30
+Deliver by 2027-01-12|deadline=2027-01-12
+I'm in a rush|question=delivery
+Before Saturday please|deadline=2027-01-01
+Next week sometime|deadline=- question=delivery
+He already owns one of those|owned=one_of_those
+She already has a lot of kitchen equipment|owned=kitchen_equipment likes=-
+I gave him a watch last year|previous=watch
+Already got a coffee grinder|owned=coffee_grinder
+She owns a camera|owned=camera
+Gift for my dad >> He loves cycling and coffee >> Probably around $60 >> Actually, I don't want cycling equipment because he already has everything|relationship=father likes=cycling,coffee max=6000 excluded=cycling
+For my mother >> She likes yoga >> Budget $45|relationship=mother likes=yoga max=4500
+My sister loves books >> Actually she hates books|likes=- dislikes=books relationship=sister
+Aunt likes music >> Forget music >> She likes games|likes=games relationship=aunt
+I have $90 >> Actually, make that $100|max=10000
+Around $60 >> No, change it to $30|max=3000
+From $10 to $20 >> Actually $5|max=500 min=-
+For my dad by Monday >> Actually by Friday|deadline=2027-01-01 relationship=father
+My mom likes cooking >> She also enjoys plants|likes=cooking,plants relationship=mother
+He likes cycling >> Avoid cycling|likes=cycling excluded=cycling
+For my boss >> Skip >> She loves coffee|relationship=boss likes=coffee max=-
+My daughter loves chess, $50 >> Switch to my son|relationship=son likes=- max=- isolated=true
+For my wife by Friday >> Now for my husband|relationship=husband deadline=- isolated=true
+For Alex, $55 >> For Taylor|name=Taylor max=- isolated=true
+Grandma likes games >> Start over|relationship=- likes=- isolated=true
+My friend likes puzzles >> New shopping session|relationship=- likes=- isolated=true
+For my uncle >> $25 >> For my aunt, $35|relationship=aunt max=3500 isolated=true
+My dad hates gaming >> Switch to my brother|relationship=brother dislikes=- isolated=true
+For my sister, no tech >> For my friend|relationship=friend excluded=- isolated=true
+Mom loves yoga >> Dad likes coffee|relationship=father likes=coffee isolated=true
+For my son >> He owns a bike >> Switch to my niece|relationship=niece owned=- isolated=true
+She loves cooking >> Also gardening >> She hates tea|likes=cooking,gardening dislikes=tea
+For a wedding >> Budget $80 >> By Friday|occasion=wedding max=8000 deadline=2027-01-01
+My dad loves fishing >> Something trending >> $65|relationship=father likes=fishing trend=true max=6500
+She loves games >> remove games >> Actually she enjoys drawing|likes=drawing

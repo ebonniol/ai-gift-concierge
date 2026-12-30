@@ -18,3 +18,7 @@ All rows require id (unique opaque string), source (dataset/version or actor sys
 | Trend observation | term, region, window_start, window_end, value, scale | category_id, query_batch | Compare like scales only. Window must end before scoring |
 
 The single fictional product in data/fixtures/products.json exercises scalar fields only. Its category is a stub. Future ingestion should quarantine broken links, record currency rounding rules and retain unknown values separately from zero.
+
+## Phase 2 runtime subset
+
+The Pydantic types in backend/conversation.py represent transient snapshots, not durable rows. ShoppingSession holds a server date, active GiftRequest, asked fields, role-labeled messages and the latest ExtractionResult. Budget limits are USD cents. Candidate preferences have polarity, confidence and origin. Only confirmed stored inputs can have persistent scope. No durable writes occur. See the [API](../../outputs/reports/phase2_implementation_report.md).
