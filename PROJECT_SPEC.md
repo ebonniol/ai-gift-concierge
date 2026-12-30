@@ -1,0 +1,20 @@
+# AI Gift Concierge
+
+Eloy Bonniol (UC Berkeley Master of Analytics, Purdue Industrial Engineering graduate) is independently developing a mobile-first gift decision aid. The goal is to reduce search effort while respecting budget, fulfillment and uncertainty. Use a fictional retailer with an original interface and no suggestion of Walmart affiliation.
+
+## Target journey
+
+1. From the storefront, open the assistant. Accept chat or dictated input, extract recipient details, occasion, preferences and constraints and clarify ambiguity.
+2. Generate cold-start candidates from descriptions, historical popularity and suitable time-aligned signals. Show one product card at a time with pass, like and super-like actions. Optionally collect reasons such as ownership, style or cost.
+3. Adapt rankings and decide when evidence is sufficient. Offer three distinct feasible gifts, explain any shortfall and let the shopper choose, continue or share a price-free shortlist.
+4. Help draft a personal note, simulate checkout and log the selection. Support persistent profiles, history, recurring occasions and opt-in reminders. Separate temporary needs from enduring preferences and direct responses.
+
+## Analytical program
+
+Compare keyword and semantic retrieval, content-based and hybrid ranking. Investigate Bayesian updates, online logistic regression and contextual bandits for exploration versus exploitation. Assess confidence, stopping rules, diversity and hard budget and delivery filters. Compare occasion-specific signals against persistent ones. No method selected. Measure relevance, feasibility, interaction burden, regret and latency using the [evaluation plan](docs/methodology/evaluation.md).
+
+## Provisional architecture
+
+Responsive React, TypeScript and Vite client with possible PWA support. Python FastAPI and Pydantic service with later data processing and ranking modules. Consider Pandas, NumPy, scikit-learn, SciPy, Sentence Transformers or optimization tools only when justified. See [record contracts](docs/data/contracts.md) and [guest portfolio requirements](portfolio/README.md). Phase 0 validates independent processes only.
+
+Future options include bundles, multi-recipient budget allocation, authorized external discovery and equivalent-product matching.

@@ -1,0 +1,11 @@
+# Evaluation plan
+
+| Evidence | Measures | Interpretation |
+|---|---|---|
+| Historical events with valid held-out relevance | Precision@K, Recall@K, NDCG@K against popularity and keyword baselines | Split by time before feature creation. Define positives, candidate set and K first. Report coverage and cold-start slices. Purchases proxy demand only |
+| Annotated synthetic prompts, later consented examples | Per-field exact match, entity F1, clarification and contradiction handling | Include ambiguous recipients, changing budgets, missing dates and conflicting constraints. Score abstention separately |
+| Synthetic catalogs and seeded preference simulations | Fraction of displayed items over budget or violating any hard rule, feasible shortlist rate, mean pairwise item distance, utility gain per swipe, median swipes to stop and cumulative regret versus best feasible action | Compare fixed and adaptive policies on identical seeds, including noisy feedback and fewer than three feasible items. Vary simulator assumptions. Report uncertainty across runs |
+| Local traces, later approved services | Median and p95 end-to-end latency, requests and billed cost per completed session | Separate fallback, cold start and paid runs. Report failures and retries |
+| Consenting shoppers, separately recipients | Shortlist usefulness, completion, interactions, subsequent regret and direct satisfaction | Distinguish shopper confidence from recipient outcomes. Check exposure by category and price band |
+
+Predefine stopping thresholds on validation runs. Test confidence calibration and diversity against relevance on untouched cases. No performance claims yet.
