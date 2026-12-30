@@ -266,3 +266,7 @@ coverage/
 !/outputs/*/.gitkeep
 /outputs/reports/*
 !/outputs/reports/*.md
+
+!/data/fixtures/demo.json
+!/outputs/figures/phase1_catalog.svg
+!/outputs/figures/phase1_trends.svg

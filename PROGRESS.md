@@ -1,13 +1,13 @@
-# Progress
+# Progress · 2026-12-30
 
-Phase 0 completed locally on 2026-12-30. Awaiting owner authorization for Phase 1.
+Phase 0 approved. Phase 1 implemented locally and stopped for review. Phase 2 has not begun.
 
-| Phase | State | Work |
+| Phase | State | Evidence or pending work |
 |---|---|---|
-| 0 Initialization | Complete | Structure, permanent documentation, contracts, synthetic fixture, source assessment and evaluation plan. Two pytest tests and one Vitest test passed. Build and both loopback servers verified |
-| 1 Data feasibility | Pending approval | Confirm rights and scope, profile bounded samples, refine contracts |
-| 2 Retrieval and evaluation | Proposed | Establish labels, baselines, constraints and reproducible experiments |
-| 3 Adaptive shopping | Proposed | Compare feedback policies, stopping and shortlist diversity, then integrate user flows |
-| 4 Demo and portfolio | Proposed | Validate guest experience, fallback, privacy and embedding before release |
+| 0 Initialization | Complete | Local API and client, documentation and environment checks |
+| 1 Data foundations | Implemented, human review pending | 30,000 historical rows, 2,879 selected listings, 12 branches, separate fictional demo, 2,000-line UCI slice, six synthetic trend scenarios and mapping baseline |
+| 2 Retrieval and evaluation | Awaiting approval | Define relevance, constraints, safety screening and baselines |
+| 3 Adaptive shopping | Proposed | Compare feedback policies, stopping and shortlist diversity |
+| 4 Demo and portfolio | Proposed | Validate guest experience, fallback, privacy and display rights |
 
-No remaining Phase 0 blocker. Catalog licensing and access block public use of those records. Decide on the Phase 1 sources, category, market, budget assumptions and evaluation target. See [handoff](outputs/reports/phase0_handoff.md).
+15 Python tests and one frontend test passed, build succeeded and both servers responded. No live social ingestion. Pending independent labels, catalog exclusions, public display permissions and source choices are detailed in the [handoff](outputs/reports/phase1_handoff.md).

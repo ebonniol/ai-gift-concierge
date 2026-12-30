@@ -18,3 +18,9 @@ Compare keyword and semantic retrieval, content-based and hybrid ranking. Invest
 Responsive React, TypeScript and Vite client with possible PWA support. Python FastAPI and Pydantic service with later data processing and ranking modules. Consider Pandas, NumPy, scikit-learn, SciPy, Sentence Transformers or optimization tools only when justified. See [record contracts](docs/data/contracts.md) and [guest portfolio requirements](portfolio/README.md). Phase 0 validates independent processes only.
 
 Future options include bundles, multi-recipient budget allocation, authorized external discovery and equivalent-product matching.
+
+## Approved Phase 1 direction
+
+Prioritize historical Walmart US products in USD, aiming for 1,000?5,000 usable records across broad categories. Enrich only with authorized retail data. Add explicitly synthetic products only where needed for gaps or a rights-safe public demonstration. Display real data and images only with confirmed rights. Simulate inventory and fulfillment.
+
+Combine source attributes and interpretable taxonomy rules with optional reviewed AI enrichment later. Explore historical, seasonal and emerging social trends separately. Any demographic priors must remain weak, simulated and subordinate to recipient evidence. Study UCI and Amazon separately from the catalog and each other.

@@ -2,7 +2,7 @@
 
 A mobile-first gift decision aid by Eloy Bonniol. This independent redevelopment follows a [two-day Walmart case competition team prototype](https://github.com/ebonniol/Walmart-Case-Competition). The original work belongs to that team. This project uses a fresh architecture and a fictional retail concept. It has no official Walmart affiliation.
 
-**Phase 0 complete.** Only a development placeholder and health API run today. See [specification](PROJECT_SPEC.md), [status](PROGRESS.md) and [handoff](outputs/reports/phase0_handoff.md).
+**Phase 1 data foundations implemented.** The application remains a placeholder and health API. See [specification](PROJECT_SPEC.md), [status](PROGRESS.md) and [handoff](outputs/reports/phase1_handoff.md).
 
 ## Reproduce locally
 
@@ -65,3 +65,21 @@ curl -fsS http://127.0.0.1:18080/health
 | portfolio | Integration plan, screenshots, diagrams and evaluation materials |
 
 Read AGENTS.md before working. Keep local personal records under private/ and review all files before staging.
+
+## Phase 1 reproduction
+
+Use the environment above from the repository root. The first and last commands access external public datasets. Skip acquisition if the raw CSV already exists. Linux users can substitute .venv/bin/python for the Python executable.
+
+```powershell
+$p = '.\.venv\Scripts\python.exe'
+& $p -m scripts.acquire
+& $p -m scripts.catalog
+& $p -m scripts.trends
+& $p -m scripts.trends --input data/processed/synthetic_trends.json
+& $p -m scripts.audit
+& $p -m scripts.uci
+```
+
+If automated access fails, open the [PromptCloud dataset](https://www.kaggle.com/datasets/promptcloud/walmart-product-data-2019), confirm CC0 and use Download with an authorized session if needed. Extract home/sdf/marketing_sample_for_walmart_com-ecommerce__20191201_20191231__30k_data.csv from the ZIP. Save as data/raw/promptcloud.csv. Verify with Get-FileHash data/raw/promptcloud.csv against the [audit](outputs/reports/phase1_data_audit.md). Stop on changed license or snapshot. Skip scripts.acquire and resume with scripts.catalog.
+
+Keep historical.json, audit.json, review.json, blind_review.json, synthetic_trends.json and comparison.json under ignored data/processed. The audit expects the documented snapshot. Copy the blind worksheet before entering labels because regeneration replaces it. Only data/fixtures/demo.json is the 12-product demo. See [trend contract](outputs/reports/phase1_trend_feasibility.md) before validating any permitted JSON. No social account or API key is needed.
