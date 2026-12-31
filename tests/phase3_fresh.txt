@@ -1,0 +1,24 @@
+My niece graduates this spring|relationship=niece occasion=graduation
+He graduated yesterday, something practical|occasion=graduation style=practical
+Looking for a present for my graduating son|occasion=graduation relationship=son
+Into photograhy and games|likes=photography,games
+She enjoys fotography|likes=photography
+My friend likes photgraphy|relationship=friend likes=photography
+My cousin likes indoor rock climbing and yoga|likes=climbing,yoga
+Loves climbing and coffee|likes=climbing,coffee
+My sister is into bouldering|likes=climbing
+Dad reads science fiction books|likes=reading,books
+He loves sci fi|likes=reading
+She really likes science-fiction|likes=reading
+My teacher cannot stand tea|dislikes=tea
+He can not stand gaming|dislikes=gaming
+She can't stand perfume but loves pottery|dislikes=perfume likes=pottery
+I can spend seventy-five bucks|max=7500
+Under one hundred and ten dollars please|max=11000
+A budget of ninety USD|max=9000
+It needs to arrive later this month|question=delivery
+We need it sometime next week|question=delivery
+Can it arrive in a few days?|question=delivery
+I gave her a book last Christmas|previous=book
+We gifted a puzzle last month|previous=puzzle
+I gave them a wallet yesterday|previous=wallet

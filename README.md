@@ -2,7 +2,7 @@
 
 A mobile-first gift decision aid by Eloy Bonniol. This independent redevelopment follows a [two-day Walmart case competition team prototype](https://github.com/ebonniol/Walmart-Case-Competition). The original work belongs to that team. This project uses a fresh architecture and a fictional retail concept. It has no official Walmart affiliation.
 
-**Phase 2 implemented locally.** Test typed gift requests and inspect extracted preferences and constraints. See [specification](PROJECT_SPEC.md), [status](PROGRESS.md) and [handoff](outputs/reports/phase2_handoff.md).
+**Phase 3 implemented locally.** Explore synthetic recommendations and inspect how shopper feedback changes session weights. See [specification](PROJECT_SPEC.md), [status](PROGRESS.md) and [handoff](outputs/reports/phase3_handoff.md).
 
 ## Reproduce locally
 
@@ -30,7 +30,7 @@ try {
 }
 ```
 
-Expected results are 22 pytest passes, one Vitest pass, a production build, two 200 responses and `{"status":"ok"}`. The smoke check starts and stops both processes. For interactive use, run the following in separate terminals and stop each with Ctrl+C.
+Expected results are 37 pytest passes, two Vitest passes, a production build, two 200 responses and `{"status":"ok"}`. The smoke check starts and stops both processes. For interactive use, run the following in separate terminals and stop each with Ctrl+C.
 
 ```powershell
 npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --port 15173 --strictPort
@@ -99,7 +99,25 @@ Optional dictation may use external browser speech services. Review the consent 
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m scripts.closeout
-.\.venv\Scripts\python.exe -m scripts.evaluate
+.\.venv\Scripts\python.exe -m scripts.extraction_check
 ~~~
 
-The first command regenerates the fictional demo and local eligibility sidecar, and compares the private worksheet when available. Run after scripts.catalog for historical flags. The second regenerates both evaluation reports. See [API and closeout](outputs/reports/phase2_implementation_report.md), [method](outputs/reports/phase2_extraction_methodology.md) and [evaluation](outputs/reports/phase2_evaluation_report.md).
+The first command regenerates the fictional demo and local eligibility sidecar, and compares the private worksheet when available. Run after scripts.catalog for historical flags. The second compares the pinned Phase 2 Git revision with the current rules. It needs local Git history and leaves archived reports intact. See [API and closeout](outputs/reports/phase2_implementation_report.md), [method](outputs/reports/phase2_extraction_methodology.md) and [evaluation](outputs/reports/phase2_evaluation_report.md).
+
+## Recommendation lab
+
+Use the two terminals in the conversation section. Send a fictional request, then choose a learner, policy and optional trend cap. Click Start recommendations, inspect the preview, and try Pass, Like or Super-like. Optional pass reasons affect learning. Reset recommendations to compare settings on the same request. Sending a chat message clears the experiment. The synthetic fixture works without historical downloads, an account or a key.
+
+Run from the repository root in PowerShell. If upgrading a Phase 2 checkout, sync the pinned environment first. On Linux use .venv/bin/python instead of the Windows interpreter.
+
+~~~powershell
+uv pip sync backend/requirements.txt
+$p = '.\.venv\Scripts\python.exe'
+& $p -m scripts.benchmark --dev --n 16
+& $p -m scripts.benchmark
+& $p -m scripts.phase3_reports
+& $p -m scripts.trend_check
+& $p -m scripts.historical_check
+~~~
+
+The benchmark writes local JSON under outputs/tables. The report command regenerates aggregate reports, diagrams and portfolio metrics, including machine-specific timings. Historical screening stops without an approved private allowlist. See [routes](outputs/reports/phase3_implementation_report.md), [methods](outputs/reports/phase3_recommendation_methodology.md), [simulation](outputs/reports/phase3_simulation_report.md), [benchmark](outputs/reports/phase3_benchmark_report.md), [sensitivity](outputs/reports/phase3_sensitivity_report.md) and [validation](outputs/reports/phase3_validation_report.md).

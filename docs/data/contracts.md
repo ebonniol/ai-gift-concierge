@@ -22,3 +22,7 @@ The single fictional product in data/fixtures/products.json exercises scalar fie
 ## Phase 2 runtime subset
 
 The Pydantic types in backend/conversation.py represent transient snapshots, not durable rows. ShoppingSession holds a server date, active GiftRequest, asked fields, role-labeled messages and the latest ExtractionResult. Budget limits are USD cents. Candidate preferences have polarity, confidence and origin. Only confirmed stored inputs can have persistent scope. No durable writes occur. See the [API](../../outputs/reports/phase2_implementation_report.md).
+
+## Phase 3 runtime subset
+
+ProfileReader provides confirmed likes, dislikes and prior gift identities without any write operation. Engine holds the session-specific candidate mask, derived context, feature weights, uncertainty evidence and current exposure. SwipeEvent carries an opaque run identifier, listing ID, UTC timestamp, action, optional reason, policy, version, pre-feedback rank and score, signed reward and event sequence number. Record these as shopper judgments only. See [API details](../../outputs/reports/phase3_implementation_report.md).

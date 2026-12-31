@@ -13,3 +13,7 @@ Predefine stopping thresholds on validation runs. Test confidence calibration an
 ## Phase 2 local measurement
 
 Use tests/development.txt for development and tests/heldout.txt for separate evaluation. Each line contains a story with turns separated by >> and a pipe followed by expected final fields. See the [measured report](../../outputs/reports/phase2_evaluation_report.md). Preserve this version and create a fresh blind split before using observed failures for optimization.
+
+## Phase 3
+
+The [simulation protocol](../../outputs/reports/phase3_simulation_report.md) defines metrics and common seed comparisons. Use scripts.benchmark --dev --n 16 for development. Treat evaluated seeds 8000 through 8095 and tests/phase3_fresh.txt as inspected for future work. Keep the archived Phase 2 benchmark separate from re-evaluated regression results.

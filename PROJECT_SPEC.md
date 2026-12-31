@@ -21,10 +21,18 @@ Future options include bundles, multi-recipient budget allocation, authorized ex
 
 ## Approved Phase 1 direction
 
-Prioritize historical Walmart US products in USD, aiming for 1,000?5,000 usable records across broad categories. Enrich only with authorized retail data. Add explicitly synthetic products only where needed for gaps or a rights-safe public demonstration. Display real data and images only with confirmed rights. Simulate inventory and fulfillment.
+Prioritize historical Walmart US products in USD, aiming for 1,000-5,000 usable records across broad categories. Enrich only with authorized retail data. Add explicitly synthetic products only where needed for gaps or a rights-safe public demonstration. Display real data and images only with confirmed rights. Simulate inventory and fulfillment.
 
 Combine source attributes and interpretable taxonomy rules with optional reviewed AI enrichment later. Explore historical, seasonal and emerging social trends separately. Any demographic priors must remain weak, simulated and subordinate to recipient evidence. Study UCI and Amazon separately from the catalog and each other.
 
 ## Phase 2 local conversation contract
 
 Support editable typed or optional browser-dictated input, session-local extraction, selective clarification, corrections and reset. Preserve possible persistent preferences separately from session exclusions. Candidate data expires with development state. Use validated USD cents and session-relative dates. Return a structured snapshot for future retrieval. No recommendations or profile writes yet. See [method](outputs/reports/phase2_extraction_methodology.md).
+
+## Approved Phase 3 scope
+
+Use categorical and semantic product representations and weighted hybrid initial ranking after hard feasibility checks. Separate shopping constraints, confirmed profile information and session preference vectors. Support pass, like and super-like with optional pass reasons. Compare fixed updates, Bayesian preferences and online logistic regression independently from random, greedy, epsilon-greedy, contextual UCB and posterior sampling policies.
+
+Bound trend influence through configurable caps. Use reproducible simulations, benchmarking, sensitivity tests and component removals. Keep fictional experiments separate from local historical Walmart evaluation, which requires approved listings and permitted use. No swipe-derived fact becomes permanent automatically.
+
+The technical console supports next-card exploration and score inspection. Phase 4 remains out of scope. See [formulas](outputs/reports/phase3_recommendation_methodology.md) and the [Phase 3 handoff](outputs/reports/phase3_handoff.md).

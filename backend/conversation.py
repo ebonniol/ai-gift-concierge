@@ -119,7 +119,7 @@ for word in "aunt uncle wife husband partner sister brother cousin daughter son 
     RELATIONS[word] = word
 ROOTS = {
     "Kitchen": "kitchen cooking baking coffee tea cookware espresso grilling",
-    "Sports": "sports cycling running yoga fitness soccer tennis basketball biking",
+    "Sports": "sports climbing cycling running yoga fitness soccer tennis basketball biking",
     "Gardening": "gardening plants flowers gardening garden",
     "Technology": "technology tech electronics gaming-headset gadgets computers headphones",
     "Travel": "travel hiking camping outdoors fishing backpacking",
@@ -162,6 +162,22 @@ def when(text: str, today: date) -> date | None:
 
 def budget(text: str, c: ShoppingConstraints) -> bool:
     number = r"(\d{1,7}(?:\.\d{1,2})?)(?![\d.,]\d|\d)"
+    units = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+    numbers = dict(zip(units, range(20)))
+    numbers.update({word: 10*i for i, word in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)})
+    def words(m: re.Match) -> str:
+        total = block = 0
+        for word in m[0].replace("-", " ").split():
+            if word == "hundred":
+                block = max(1, block)*100
+            elif word == "thousand":
+                total += max(1, block)*1000
+                block = 0
+            elif word != "and":
+                block += numbers[word]
+        return str(total+block)
+    token = "(?:"+"|".join(numbers)+"|hundred|thousand)"
+    text = re.sub(r"\b"+token+r"(?:(?:[ -]| and )"+token+r")*(?= (?:dollars|bucks|usd)\b)", words, text)
     if re.search(r"[$]-|\b(?:eur|gbp)\b|[\u20ac\u00a3]", text):
         raise ValueError("Expected USD")
     text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)
@@ -210,6 +226,10 @@ def clarify(s: ShoppingSession) -> ClarificationRequest | None:
 
 def rules(s: ShoppingSession, message: str) -> ExtractionResult:
     text = message.lower().replace("\u2019", "'")
+    text = re.sub(r"\bgraduat(?:ing|es?|ed)\b", "graduation", text)
+    text = re.sub(r"\b(?:photograp+y|photograhy|photography|fotography)\b", "photography", text)
+    text = re.sub(r"\b(?:reads?|sci[ -]?fi|science fiction)\b", "reading", text)
+    text = re.sub(r"\b(?:cannot|can not) stand\b", "can't stand", text)
     for alias, canonical in ALIASES.items():
         text = re.sub(r"\b"+alias+r"\b", canonical, text)
     actions = ["refine" if s.history else "discover"]
@@ -275,7 +295,7 @@ def rules(s: ShoppingSession, message: str) -> ExtractionResult:
             c.deadline = day
             add(actions, "deadline")
             r.uncertain = [x for x in r.uncertain if x != "delivery"]
-        elif day or (not c.deadline and re.search(r"urgent|asap|soon|rush", text)):
+        elif day or (not c.deadline and re.search(r"urgent|asap|soon|rush|next week|later this month|early next month", text)):
             add(r.uncertain, "delivery")
     except ValueError:
         add(r.uncertain, "delivery")
@@ -291,6 +311,7 @@ def rules(s: ShoppingSession, message: str) -> ExtractionResult:
             value = re.sub(r"^(?:a lot of |an? |the )", "", owned[1].strip()) or "unspecified"
             if value in ("one of those", "everything", "unspecified") or "equipment" in value:
                 add(r.uncertain, "ownership details")
+            value = re.sub(r"\s+(?:last (?:year|month|week|christmas|birthday)|for (?:christmas|their birthday)|yesterday)$", "", value)
             add(p.previous_gifts if "gave" in clause or "gifted" in clause else p.owned, value)
             add(actions, "ownership")
             continue

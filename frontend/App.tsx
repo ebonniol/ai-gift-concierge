@@ -1,3 +1,4 @@
+import { Recommendations } from "./Recommendations";
 import { useRef, useState } from "react";
 
 type Session = {
@@ -23,6 +24,7 @@ export function App() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [recording, setRecording] = useState(false);
+  const [revision,setRevision] = useState(0);
   const token = useRef("");
   const mic = useRef<Recognition | null>(null);
   const browser = typeof window === "undefined" ? undefined : window as SpeechWindow;
@@ -48,6 +50,7 @@ export function App() {
       }
       if (!response.ok) throw Error();
       setState(await response.json());
+      setRevision(n=>n+1);
       setText("");
     } catch {
       setError("Session unavailable. Check the local API and retry.");
@@ -88,5 +91,6 @@ export function App() {
     <p role="alert">{error}</p>
     {state && <><h2>Constraints (USD cents)</h2><pre style={{overflow:"auto"}}>{JSON.stringify(state.request.constraints,null,2)}</pre>
       <details><summary>Inspect extraction and preferences</summary><pre style={{overflow:"auto"}}>{JSON.stringify(state.result ?? state.request,null,2)}</pre></details></>}
+    {state && <Recommendations key={revision} token={token.current} disabled={busy || recording}/>}
   </section>;
 }

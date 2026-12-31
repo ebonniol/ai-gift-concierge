@@ -11,3 +11,7 @@ Future deliverables include mobile and desktop screenshots, architecture and fee
 ## Local Phase 2 artifacts
 
 See the [conversation diagram](diagrams/phase2_conversation.svg) and [synthetic extraction evaluation](evaluation/phase2_evaluation_report.md). These are local project artifacts only. No public app or portfolio site was changed.
+
+## Phase 3 local artifacts
+
+Use [aggregate synthetic intervals](evaluation/phase3_metrics.md), [utility](diagrams/phase3_utility.svg), [regret](diagrams/phase3_cumulative.svg), [sensitivity](diagrams/phase3_sensitivity.svg) and [trend comparisons](diagrams/phase3_trend.svg) with the [simulation assumptions](../outputs/reports/phase3_simulation_report.md). Editable diagrams cover [features](diagrams/phase3_features.svg), [updates](diagrams/phase3_learning.svg), [Bayesian credit](diagrams/phase3_bayes.svg) and [exploration](diagrams/phase3_exploration.svg). Regenerate with python -m scripts.phase3_reports after the full benchmark. No retailer content or personal labels are included.

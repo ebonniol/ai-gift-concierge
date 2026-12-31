@@ -4,6 +4,7 @@ from typing import Protocol
 
 from fastapi import APIRouter, Header, HTTPException
 
+from backend.recommend import Engine
 from backend.conversation import ConversationMessage, ExtractionResult, ShoppingSession, turn
 
 router = APIRouter(prefix="/api")
@@ -27,6 +28,7 @@ class Memory:
 
 store: Store = Memory()
 lock = RLock()
+runs: dict[str, tuple[str, Engine]] = {}
 
 
 def read(token: str) -> ShoppingSession:
@@ -60,6 +62,7 @@ def retrieve(x_session: str = Header()) -> ShoppingSession:
 def message(body: ConversationMessage, x_session: str = Header()) -> ShoppingSession:
     with lock:
         state = submit(read(x_session), body)
+        runs.pop(x_session, None)
         store.put(x_session, state)
         return state
 
@@ -76,5 +79,6 @@ def reset(x_session: str = Header()) -> ShoppingSession:
     with lock:
         read(x_session)
         state = ShoppingSession()
+        runs.pop(x_session, None)
         store.put(x_session, state)
         return state

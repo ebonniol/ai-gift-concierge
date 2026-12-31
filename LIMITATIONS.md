@@ -15,3 +15,9 @@ The [historical audit](outputs/reports/phase1_data_audit.md) covers two calendar
 The private review is AI-assisted unless independently confirmed. Rules miss some synonyms, names, spelling, negations, relative dates and free-form amounts. An unrecognized implicit recipient change can retain context. Explicitly reset for a different recipient. A category match alone does not establish suitability. Historical listings remain gated.
 
 The development token grants access to its session. Use local fictional tests only. No expiry, durable storage, cross-device continuity or production authentication. Reset or stop the process to clear state. The provider is mock-tested only. Browser speech may use third parties. No microphone or mobile-device validation. The synthetic benchmark uses partial annotations and cannot establish production accuracy.
+
+## Phase 3
+
+The 240 fictional items include themed variants and each has one primary root. Their limited diversity, generated popularity and assigned trend curves constrain interpretation. Category semantics rely on curated vocabulary and TF-IDF. No pretrained embedding comparison, historical effectiveness test, real feedback study or production calibration was possible. Ownership requires reliable identity. Unknown language or missed restrictions may evade extraction. Review the visible structured request.
+
+Historical approval is absent. The local screening path never grants default eligibility. Synthetic scores and paired uncertainty estimates describe only the specified simulation. Family suppression and a repeatable oracle make regret an upper-bound comparison. State is development-only, unencrypted in memory and resets on conversation edits. The administrative choice to gate historical records remains in effect.

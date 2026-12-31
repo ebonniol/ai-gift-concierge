@@ -272,3 +272,11 @@ coverage/
 !/outputs/figures/phase1_trends.svg
 
 !/outputs/figures/phase2_conversation.svg
+!/outputs/figures/phase3_bayes.svg
+!/outputs/figures/phase3_cumulative.svg
+!/outputs/figures/phase3_exploration.svg
+!/outputs/figures/phase3_features.svg
+!/outputs/figures/phase3_learning.svg
+!/outputs/figures/phase3_sensitivity.svg
+!/outputs/figures/phase3_trend.svg
+!/outputs/figures/phase3_utility.svg
