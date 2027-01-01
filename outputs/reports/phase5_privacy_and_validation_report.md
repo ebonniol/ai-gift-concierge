@@ -1,0 +1,23 @@
+# Phase 5 privacy and validation
+
+## Boundaries
+
+Memory is opt-in. Before consent no persistent profile is created. The guest cookie is 32 random bytes encoded for transport, HttpOnly, SameSite=Lax, host-only and scoped to /api for 30 days. The database stores a SHA-256 digest. GIFT_HTTPS=1 adds Secure for HTTPS. GIFT_ORIGIN defaults to http://127.0.0.1:15173. The API rejects foreign browser mutation origins and cross-site writes. It does not require an Origin header from local non-browser clients. Responses use no-store. Never add cookies or X-Session to URLs, analytics, access logs or exception reports. The saved evidence session reference is a separate random identifier.
+
+Every recipient operation scopes reads and writes to the current shopper. Foreign record IDs return unavailable. Anonymous session capabilities and guest-bound capabilities cannot be interchanged. A shopping token expires after two idle hours. New session creation prunes idle state. Cookie expiry cuts access immediately. Startup and registration purge expired shopper rows. Delete guest cascades to children, clears sessions and expires the cookie. Reset session leaves memory intact. Pausing keeps records for inspection, export and erasure. Profile edits and deletions can reset other active shopping sessions for that guest. Export includes private structured records and excludes credential digests. Treat JSON, ICS and backups as private. Deleting server data cannot revoke copies already downloaded.
+
+A shared browser, stolen cookie or local database access can disclose records. There is no account recovery, synchronization, identity proof, encryption at rest, rate-limiting service or production security assurance. Use fictional data only and delete it before clearing cookies. No real customer history, transcripts or private catalogue rows are included in the changes.
+
+## Browser and calendar
+
+Cross-site frames may lose cookie access under browser privacy controls and this app's Lax setting. Open the console directly in a new tab using its fallback link, consent there and continue on the same host. Do not put a credential in the link. See [MDN third-party cookies](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/Third-party_cookies), [Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) and [OWASP session guidance](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
+
+An enabled event appears once in the rolling preview. Due begins on the local event date minus lead days and includes the event date. Expired one-time events disappear. Annual February 29 birthdays use February's last day annually. The [RFC 5545](https://www.rfc-editor.org/rfc/rfc5545) writer uses all-day dates, exclusive end, stable UID, UTC stamp, CRLF, folded UTF-8 lines, escaped text, yearly RRULE where applicable and optional DISPLAY alarm. Re-import handling belongs to the calendar client. No outbound notification is sent.
+
+## Local checks
+
+- Python pytest passed 88 tests, including 51 existing cases. One upstream Starlette/AnyIO deprecation warning. New tests cover migration replay and constraints, consent, expiry, origin, owner isolation, ambiguity, temporary mode, evidence review, duplicate protection, explicit override, pause, gifts, selection revision checks, calendar, deletion and deterministic prefix replay.
+- Reminder window checks passed 27/27 combinations. UTC, Los Angeles and Tokyo each used 7, 14 and 30 days with dates one day before, on and one day after the start. Separate checks covered leap recurrence, a past one-time date and the same UTC instant on different local dates. This small fixture does not test every DST or calendar-client behavior.
+- Vitest passed 3/3, including the initial consent view. TypeScript and the Vite production build passed. Vite served Memory.tsx with HTTP 200.
+- scripts.phase5_smoke started and gracefully stopped two independent Uvicorn processes using one temporary SQLite file and a single cookie jar through Vite. The returning guest recovered a fictional mother, birthday, history and gardening signal. Upcoming ideas, calendar, event start, 239 remaining listings from 240, export and erasure passed. This validates HTTP integration. Browser clicks, actual iframe policies, external calendar imports and hosted environments remain untested.
+- On the last Windows loopback run, after one warm-up, 30 sequential single-recipient SQLite transactions measured median 0.660 ms and p95 1.067 ms. Thirty profile-detail HTTP reads through Vite with nested data measured median 6.194 ms and p95 8.915 ms. These are local measurements with one profile and no competing load.

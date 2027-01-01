@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="450" viewBox="0 0 880 450" font-family="Arial,sans-serif">
+<rect width="880" height="450" fill="#f4f8fa"/>
+<text x="40" y="38" font-size="14" fill="#14756c">05   /   GIFT CONCIERGE     +     SYNTHETIC DEMO</text>
+<text x="40" y="81" font-size="29" fill="#18334c">Dominant interest match</text>
+<text x="40" y="111" font-size="16" fill="#18334c">Held-out mean across 64 fictional recipients per visit.</text>
+<text x="34" y="380" font-size="14" fill="#18334c">0.0</text>
+<path d="M85 374H805" stroke="#d4dfe5"/>
+<text x="34" y="329" font-size="14" fill="#18334c">0.25</text>
+<path d="M85 323H805" stroke="#d4dfe5"/>
+<text x="34" y="278" font-size="14" fill="#18334c">0.5</text>
+<path d="M85 272H805" stroke="#d4dfe5"/>
+<text x="34" y="227" font-size="14" fill="#18334c">0.75</text>
+<path d="M85 221H805" stroke="#d4dfe5"/>
+<text x="34" y="176" font-size="14" fill="#18334c">1.0</text>
+<path d="M85 170H805" stroke="#d4dfe5"/>
+<text x="81" y="401" font-size="17" fill="#18334c">1</text>
+<text x="225" y="401" font-size="17" fill="#18334c">2</text>
+<text x="369" y="401" font-size="17" fill="#18334c">3</text>
+<text x="513" y="401" font-size="17" fill="#18334c">4</text>
+<text x="657" y="401" font-size="17" fill="#18334c">5</text>
+<text x="801" y="401" font-size="17" fill="#18334c">6</text>
+<text x="416" y="433" font-size="15" fill="#18334c">Visit</text>
+<text x="85" y="145" font-size="16" fill="#52637a">none</text>
+<polyline points="85,330.44 229,331.50 373,331.50 517,337.88 661,331.50 805,320.88" fill="none" stroke="#52637a" stroke-width="3"/>
+<circle cx="85" cy="330.44" r="4" fill="#52637a"/>
+<circle cx="229" cy="331.50" r="4" fill="#52637a"/>
+<circle cx="373" cy="331.50" r="4" fill="#52637a"/>
+<circle cx="517" cy="337.88" r="4" fill="#52637a"/>
+<circle cx="661" cy="331.50" r="4" fill="#52637a"/>
+<circle cx="805" cy="320.88" r="4" fill="#52637a"/>
+<text x="280" y="145" font-size="16" fill="#14756c">confirmed</text>
+<polyline points="85,330.44 229,266.69 373,260.31 517,309.19 661,292.19 805,307.06" fill="none" stroke="#14756c" stroke-width="3"/>
+<circle cx="85" cy="330.44" r="4" fill="#14756c"/>
+<circle cx="229" cy="266.69" r="4" fill="#14756c"/>
+<circle cx="373" cy="260.31" r="4" fill="#14756c"/>
+<circle cx="517" cy="309.19" r="4" fill="#14756c"/>
+<circle cx="661" cy="292.19" r="4" fill="#14756c"/>
+<circle cx="805" cy="307.06" r="4" fill="#14756c"/>
+<text x="475" y="145" font-size="16" fill="#ba501b">weighted</text>
+<polyline points="85,330.44 229,266.69 373,257.12 517,287.94 661,290.06 805,266.69" fill="none" stroke="#ba501b" stroke-width="3"/>
+<circle cx="85" cy="330.44" r="4" fill="#ba501b"/>
+<circle cx="229" cy="266.69" r="4" fill="#ba501b"/>
+<circle cx="373" cy="257.12" r="4" fill="#ba501b"/>
+<circle cx="517" cy="287.94" r="4" fill="#ba501b"/>
+<circle cx="661" cy="290.06" r="4" fill="#ba501b"/>
+<circle cx="805" cy="266.69" r="4" fill="#ba501b"/>
+<text x="670" y="145" font-size="16" fill="#6748ac">decay</text>
+<polyline points="85,330.44 229,266.69 373,260.31 517,303.88 661,289.00 805,293.25" fill="none" stroke="#6748ac" stroke-width="3"/>
+<circle cx="85" cy="330.44" r="4" fill="#6748ac"/>
+<circle cx="229" cy="266.69" r="4" fill="#6748ac"/>
+<circle cx="373" cy="260.31" r="4" fill="#6748ac"/>
+<circle cx="517" cy="303.88" r="4" fill="#6748ac"/>
+<circle cx="661" cy="289.00" r="4" fill="#6748ac"/>
+<circle cx="805" cy="293.25" r="4" fill="#6748ac"/>
+</svg>

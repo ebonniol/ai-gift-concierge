@@ -105,6 +105,8 @@ class ExtractionResult(Model):
 
 
 class ShoppingSession(Model):
+    recipient_id: str | None = None
+    matches: list[dict[str,str]] = []
     today: date = Field(default_factory=date.today)
     request: GiftRequest = GiftRequest()
     history: list[ConversationMessage] = []

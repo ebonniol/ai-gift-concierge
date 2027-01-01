@@ -1,7 +1,10 @@
 import { Recommendations } from "./Recommendations";
 import { useRef, useState } from "react";
 
-type Session = {
+import { MemoryPanel } from "./Memory";
+export type Session = {
+  recipient_id?:string;
+  matches?:{id:string;name:string;relationship:string}[];
   history: { role: string; text: string }[];
   request: { constraints: object };
   result: { clarification?: { optional: boolean } } | null;
@@ -78,6 +81,8 @@ export function App() {
     <h1>AI Gift Concierge</h1>
     <small>Development console · Frontend ready ({import.meta.env.MODE})</small>
     <p>Who are you shopping for? Use fictional details for testing.</p>
+    <MemoryPanel token={token.current} session={state} disabled={busy || recording}
+      update={(next,key)=>{setState(next); token.current=key; setRevision(n=>n+1); setText("");}}/>
     <div aria-live="polite">{state?.history.map((m,i) =>
       <p key={i} style={{overflowWrap:"anywhere"}}><strong>{m.role === "user" ? "You" : "Concierge"}</strong> {m.text}</p>)}</div>
     <form onSubmit={e=>{e.preventDefault(); if (text.trim() && !busy && !recording) void send("messages",text);}}>
@@ -91,6 +96,6 @@ export function App() {
     <p role="alert">{error}</p>
     {state && <><h2>Constraints (USD cents)</h2><pre style={{overflow:"auto"}}>{JSON.stringify(state.request.constraints,null,2)}</pre>
       <details><summary>Inspect extraction and preferences</summary><pre style={{overflow:"auto"}}>{JSON.stringify(state.result ?? state.request,null,2)}</pre></details></>}
-    {state && <Recommendations key={revision} token={token.current} disabled={busy || recording}/>}
+    {state && <Recommendations recipient={state.recipient_id} saved={()=>setRevision(n=>n+1)} key={revision} token={token.current} disabled={busy || recording}/>}
   </section>;
 }

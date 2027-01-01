@@ -1,5 +1,6 @@
 """Session-scoped, synthetic-only console routes. Caller holds the shared state lock."""
 import secrets
+from backend import guest
 
 import numpy as np
 from fastapi import APIRouter, Header, HTTPException
@@ -49,7 +50,7 @@ def snapshot(token: str, select=False) -> dict:
                      suggestions=["Review budget, date, exclusions or ambiguous details. No filters were relaxed."]
                      if not e.valid.any() else ["Reset to review previously shown families."])
     m = e.model
-    return dict(run_id=sid, config=e.cfg, next=card(e.pending) if e.pending is not None and e.finished is None else None,
+    return dict(memory=getattr(e,"memory_vector",{}),run_id=sid, config=e.cfg, next=card(e.pending) if e.pending is not None and e.finished is None else None,
                 remaining=len(ranked), ranked=[card(i) for i in ranked[:20]], empty=empty,
                 weights=dict(zip(e.names,m.weights().tolist())), evidence=dict(zip(e.names,m.evidence.tolist())),
                 history=e.events,revision=e.revision,status=e.status(),shortlist=e.finished,
@@ -60,7 +61,7 @@ def snapshot(token: str, select=False) -> dict:
 def initialize(settings: Config, x_session: str = Header()):
     with lock:
         s = read(x_session)
-        runs[x_session] = secrets.token_hex(12), Discovery(demo_catalog(),s,settings)
+        runs[x_session] = secrets.token_hex(12), guest.build(demo_catalog(),s,settings,x_session)
         return snapshot(x_session, True)
 
 

@@ -2,11 +2,11 @@
 
 A mobile-first gift decision aid by Eloy Bonniol. This independent redevelopment follows a [two-day Walmart case competition team prototype](https://github.com/ebonniol/Walmart-Case-Competition). The original work belongs to that team. This project uses a fresh architecture and a fictional retail concept. It has no official Walmart affiliation.
 
-**Phase 4 implemented locally.** Explore synthetic gifts, inspect stopping suggestions and compare three shortlist methods. See [specification](PROJECT_SPEC.md), [status](PROGRESS.md) and [handoff](outputs/reports/phase4_handoff.md).
+**Phase 5 implemented locally.** Save fictional recipients and return for another occasion. Explore synthetic gifts, inspect stopping suggestions and compare three shortlist methods. See [specification](PROJECT_SPEC.md), [status](PROGRESS.md) and [handoff](outputs/reports/phase5_handoff.md).
 
 ## Reproduce locally
 
-From the repository root use Node 26.15.1, npm 11.21.3 and uv 0.12.13 with CPython 3.12.14. Initial installation needs package registry access and possibly a Python download. No environment file, key, database or remote runtime service is required. Use a clean checkout for environment creation.
+From the repository root use Node 26.15.1, npm 11.21.3 and uv 0.12.13 with CPython 3.12.14. Initial installation needs package registry access and possibly a Python download. No environment file, key, preconfigured database or remote runtime service is required. Use a clean checkout for environment creation.
 
 ### Windows PowerShell
 
@@ -126,7 +126,7 @@ The benchmark writes local JSON under outputs/tables. The report command regener
 
 Start the two local servers using the conversation section. Send a fictional request such as "My mom loves cooking and gardening, under $80". Choose Start recommendations. Use Show my recommendations whenever you want, even before swiping. Accept suggested stop records a policy-driven review. Compare Top three, MMR and Joint optimization by choosing a method and regenerating the list.
 
-Select a gift only for this session. Continue exploring clears the list and selection while keeping feedback. A new chat message discards the whole recommendation run. Reset session clears the conversation. These are alternatives, not a bundle. Restrictive requests can yield fewer than three options.
+Selection stays in this session until explicitly saved. Continue exploring clears the list and selection while keeping feedback. A new chat message discards the whole recommendation run. Reset session clears the conversation. These are alternatives, not a bundle. Restrictive requests can yield fewer than three options.
 
 ~~~powershell
 $p = '.\.venv\Scripts\python.exe'
@@ -139,4 +139,12 @@ $p = '.\.venv\Scripts\python.exe'
 
 Use .venv/bin/python on Linux. Evaluation writes local outputs/tables/phase4.json. The report command regenerates Phase 4 aggregate metrics and diagrams, including machine-specific timings. No prior benchmark regeneration, additional packages, sign-in, dataset download or API key is needed in the prepared environment.
 
-Read the [API](outputs/reports/phase4_implementation_report.md), [stopping rules](outputs/reports/phase4_stopping_methodology.md), [optimization model](outputs/reports/phase4_optimization_methodology.md), [benchmark](outputs/reports/phase4_benchmark_report.md), [sensitivity analysis](outputs/reports/phase4_sensitivity_report.md), [validation](outputs/reports/phase4_validation_report.md) and [handoff](outputs/reports/phase4_handoff.md).
+Read the [API](outputs/reports/phase4_implementation_report.md), [stopping rules](outputs/reports/phase4_stopping_methodology.md), [optimization model](outputs/reports/phase4_optimization_methodology.md), [benchmark](outputs/reports/phase4_benchmark_report.md), [sensitivity analysis](outputs/reports/phase4_sensitivity_report.md), [validation](outputs/reports/phase4_validation_report.md) and [handoff](outputs/reports/phase5_handoff.md).
+
+## Phase 5 returning recipients
+
+Sync backend/requirements.txt for timezone data. The API initializes private/guests.sqlite3 automatically. Override the file with GIFT_DB before starting the server. Use one local worker and the same host throughout. Only use fictional details.
+
+Enable recipient memory, create a profile and choose Start gifting. Review explicitly saved suggestions and edit gift status separately. Enable reminders in settings for upcoming events. Reset session preserves saved profiles. Delete all guest data before clearing browser cookies. Keep downloaded exports private.
+
+Follow the [returning shopper demo and restart check](outputs/reports/phase5_handoff.md). The simulation commands in that handoff recreate the [evaluation](outputs/reports/phase5_longitudinal_evaluation.md) and eight diagram pairs. Review [privacy limits](outputs/reports/phase5_privacy_and_validation_report.md) before testing.

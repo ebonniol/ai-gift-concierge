@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="450" viewBox="0 0 880 450" font-family="Arial,sans-serif">
+<rect width="880" height="450" fill="#f4f8fa"/>
+<text x="40" y="38" font-size="14" fill="#14756c">05   /   GIFT CONCIERGE     +     SYNTHETIC DEMO</text>
+<text x="40" y="81" font-size="29" fill="#18334c">Evidence and confirmation</text>
+<text x="40" y="111" font-size="16" fill="#18334c">Confirmed values take precedence within the same interest group.</text>
+<rect x="40" y="138" width="800" height="60" rx="8" fill="white"/>
+<text x="55" y="175" font-size="19" fill="#14756c">Confirmed</text>
+<text x="295" y="175" font-size="16" fill="#18334c">Stable until corrected or withdrawn. No time decay.</text>
+<rect x="40" y="212" width="800" height="60" rx="8" fill="white"/>
+<text x="55" y="249" font-size="19" fill="#14756c">Suggested</text>
+<text x="295" y="249" font-size="16" fill="#18334c">Conversation 0.55 · positive swipe 0.45 · selection 0.75</text>
+<rect x="40" y="286" width="800" height="60" rx="8" fill="white"/>
+<text x="55" y="323" font-size="19" fill="#14756c">Optional decay</text>
+<text x="295" y="323" font-size="16" fill="#18334c">Confidence × reliability × 2^(−age / half-life)</text>
+<rect x="40" y="360" width="800" height="60" rx="8" fill="white"/>
+<text x="55" y="397" font-size="19" fill="#14756c">Rejected or superseded</text>
+<text x="295" y="397" font-size="16" fill="#18334c">Retain the review state. Assign no ranking influence.</text>
+</svg>

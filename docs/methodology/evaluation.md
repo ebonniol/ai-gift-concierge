@@ -21,3 +21,7 @@ The [simulation protocol](../../outputs/reports/phase3_simulation_report.md) def
 ## Phase 4
 
 Use the [paired stopping protocol](../../outputs/reports/phase4_stopping_methodology.md) with separate development and evaluation trajectories. Seeds 12000 through 12015 and 16000 through 16127 have been inspected. Use fresh seeds for any future confirmatory comparisons. Never treat repeated checkpoints and selector variants as independent replications.
+
+## Phase 5 longitudinal evaluation
+
+Separate 8 development and 64 evaluation seeds. Pair policies by recipient, retain within-world dependence and write feedback only after scoring each visit. Report initial and final utility, effort, ownership and budget checks alongside sensitivity to stale facts. See [design](phase5_design.md) and [estimates](../../outputs/reports/phase5_longitudinal_evaluation.md).

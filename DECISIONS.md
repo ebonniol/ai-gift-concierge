@@ -39,3 +39,7 @@ Implementation choices remain provisional. TF-IDF with taxonomy expansion keeps 
 - Preserve hard constraints separately from confidence. Use a configurable decay option for uncertain initial cues. Keep a distinct final pool including previously liked items.
 - Provisional console defaults are hybrid stopping and MMR with diversity weight 0.10. The common experimental reference uses exact bounded triple enumeration. No third-party solver is needed for 816 triples.
 - Selection is session-only. Replacing or resuming a list clears the selection. New conversation messages invalidate the recommendation run. No production threshold or measured interaction cost has been approved.
+
+## Phase 5 | 2027-01-01
+
+Use an owner-scoped SQLite repository, 30-day opaque guest cookie and two-hour idle shopping capability. Store structured observations on request. Confirm in place and never promote a pass to a category dislike. Use provisional confidence weighting at 0.18, with configurable decay and a 180-day reference half-life. Give current explicit roots priority. Filter exact given items independently. Observe leap birthdays on February's last day. Use in-app previews and opt-in calendar alarms. See [evidence](outputs/reports/phase5_longitudinal_evaluation.md).

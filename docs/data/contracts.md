@@ -30,3 +30,9 @@ ProfileReader provides confirmed likes, dislikes and prior gift identities witho
 ## Phase 4 transient decisions
 
 A decision uses the opaque run_id plus a monotonically increasing revision. Status records swipe step, meaningful evidence, positive count, stable ranks, parameter change, uncertainty, perturbation robustness, coverage and stop reason. A finish event records the chosen method, item IDs, explicit reason, contemporaneous suggestion and step. Shortlist items include simulated price, relevance, feedback bonus, adjusted quality, diversity and explanation. Selection references a currently listed ID and belongs only to the current run. See the [lifecycle](../../outputs/reports/phase4_implementation_report.md).
+
+## Phase 5 private routes
+
+All paths below are relative to /api/memory. POST /consent with consent true sets an HttpOnly guest cookie. GET the root for settings and profiles, PUT /settings to replace settings, GET /export to download JSON or DELETE the root to erase. GET and POST /recipients list and create. GET, PUT and DELETE /recipients/{id} read the nested profile, replace identity fields or delete. POST to preferences, gifts or occasions under the profile. PUT or DELETE a child by ID. Preference PUT requires a decision and topic. Gift POST requires a unique request_id and status. Dates use ISO civil dates or event month/day with optional annual start year.
+
+Use POST /api/sessions for a new X-Session capability. POST /start with recipient and optional event, or an empty object for temporary use. POST /capture without a body to propose preferences, or with run_id and revision to also save a current selection. GET /upcoming returns enabled events. GET /calendar/{id} exports ICS. Use the same guest cookie throughout. Invalid state can return 409, invalid fields 422, no guest 401 and missing or foreign records 404. See [schema](../../outputs/reports/phase5_data_architecture.md).

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="450" viewBox="0 0 880 450" font-family="Arial,sans-serif">
+<rect width="880" height="450" fill="#f4f8fa"/>
+<text x="40" y="38" font-size="14" fill="#14756c">05   /   GIFT CONCIERGE     +     SYNTHETIC DEMO</text>
+<text x="40" y="81" font-size="29" fill="#18334c">From a saved date to gift discovery</text>
+<text x="40" y="111" font-size="16" fill="#18334c">Only shopper-entered occasions appear. No outbound messaging.</text>
+<rect x="40" y="138" width="800" height="60" rx="8" fill="white"/>
+<text x="55" y="175" font-size="19" fill="#14756c">01   Enter</text>
+<text x="295" y="175" font-size="16" fill="#18334c">Choose an event, optional annual start year and lead.</text>
+<rect x="40" y="212" width="800" height="60" rx="8" fill="white"/>
+<text x="55" y="249" font-size="19" fill="#14756c">02   Resolve</text>
+<text x="295" y="249" font-size="16" fill="#18334c">Use local date. Leap birthdays use the last day of February.</text>
+<rect x="40" y="286" width="800" height="60" rx="8" fill="white"/>
+<text x="55" y="323" font-size="19" fill="#14756c">03   Preview</text>
+<text x="295" y="323" font-size="16" fill="#18334c">Show previous gifts and up to three eligible ideas.</text>
+<rect x="40" y="360" width="800" height="60" rx="8" fill="white"/>
+<text x="55" y="397" font-size="19" fill="#14756c">04   Act</text>
+<text x="295" y="397" font-size="16" fill="#18334c">Start a fresh session or download an all-day calendar event.</text>
+</svg>

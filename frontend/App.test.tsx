@@ -5,7 +5,10 @@ import { Recommendations } from "./Recommendations";
 import { App } from "./App";
 
 test("reports the frontend environment", () => {
-  expect(renderToStaticMarkup(<App />)).toContain("Frontend ready (test)");
+  const html=renderToStaticMarkup(<App />);
+  expect(html).toContain("Frontend ready (test)");
+  expect(html).toContain("Enable recipient memory");
+  expect(html).not.toContain("Delete all guest data");
 });
 
 test("recommendation controls expose learning and policy settings", () => {

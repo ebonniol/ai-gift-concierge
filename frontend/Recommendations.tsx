@@ -6,6 +6,7 @@ type Card = {
   parts: Record<string, number | null>; scenario: string;
 };
 type Run = Decision & {
+  memory?:Record<string,number>;
   run_id: string; next: Card | null; ranked: Card[]; remaining: number;
   weights: Record<string, number>; history: unknown[];
   empty?: { code: string; counts: Record<string, number>; suggestions: string[] };
@@ -18,7 +19,7 @@ function Breakdown({item}: {item: Card}) {
   </details>;
 }
 
-export function Recommendations({token,disabled}: {token:string; disabled:boolean}) {
+export function Recommendations({token,disabled,recipient,saved}: {recipient?:string; saved?:()=>void; token:string; disabled:boolean}) {
   const [run,setRun] = useState<Run>();
   const [previous,setPrevious] = useState<Record<string, number>>({});
   const [policy,setPolicy] = useState("ucb");
@@ -31,6 +32,20 @@ export function Recommendations({token,disabled}: {token:string; disabled:boolea
   const [error,setError] = useState("");
   const [busy,setBusy] = useState(false);
   const item = run?.next;
+  const choice = run?.shortlist?.items.find(p=>p.id===run.selected);
+  async function remember(){
+    if (!choice || !run || !recipient) return;
+    setBusy(true);
+    try {
+      const res=await fetch("/api/memory/capture",{
+        method:"POST",headers:{"Content-Type":"application/json","X-Session":token},
+        body:JSON.stringify({run_id:run.run_id,revision:run.revision})
+      });
+      if(!res.ok) throw Error();
+      saved?.();
+    } catch {setError("Could not save this selection.");}
+    finally {setBusy(false);}
+  }
   async function submit(path:string, action?:string) {
     if (busy) return;
     setBusy(true);
@@ -73,6 +88,8 @@ export function Recommendations({token,disabled}: {token:string; disabled:boolea
     {run && <p>{run.history.length} swipes · {run.remaining} unseen candidates</p>}
     {run?.empty && <p role="status">{run.empty.code} {JSON.stringify(run.empty.counts)} {run.empty.suggestions.join(" ")}</p>}
     {run && <Shortlist run={run} method={method} change={setMethod} submit={submit}/>}
+    {run?.memory && <p>Historical signals {JSON.stringify(run.memory)}</p>}
+    {choice && recipient && <button onClick={remember}>Save selected gift and suggestions, then close run</button>}
     {item && <article style={{background:"#eff6f5",padding:16,marginBottom:16}}>
       <h3>{item.title} · ${(item.price/100).toFixed(2)}</h3>
       <p>{item.tags.join(", ")} · Simulated trend {item.scenario}</p>

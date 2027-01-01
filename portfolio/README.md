@@ -19,3 +19,7 @@ Use [aggregate synthetic intervals](evaluation/phase3_metrics.md), [utility](dia
 ## Phase 4 local artifacts
 
 The [simulated metrics](evaluation/phase4_metrics.md) accompany the [stopping flow](diagrams/phase4_stopping.svg), [optimization model](diagrams/phase4_optimization.svg), [quality curve](diagrams/phase4_quality.svg), [effort comparison](diagrams/phase4_fixed.svg), [stopping distribution](diagrams/phase4_distribution.svg), [diversity trade-off](diagrams/phase4_diversity.svg), [frontier](diagrams/phase4_frontier.svg) and [fictional example](diagrams/phase4_examples.svg). Recreate with python -m scripts.phase4_reports after the Phase 4 simulation. See the [assumptions](../outputs/reports/phase4_stopping_methodology.md).
+
+## Phase 5 local artifacts
+
+[Repeated-visit metrics](evaluation/phase5_metrics.md) and fictional diagrams cover [structure](diagrams/phase5_structure.svg), [workflow](diagrams/phase5_workflow.svg), [evidence](diagrams/phase5_evidence.svg), [evolution](diagrams/phase5_evolution.svg), [quality](diagrams/phase5_quality.svg), [memory](diagrams/phase5_memory.svg), [drift](diagrams/phase5_drift.svg), [occasions](diagrams/phase5_occasions.svg). Recreate with the [handoff](../outputs/reports/phase5_handoff.md).

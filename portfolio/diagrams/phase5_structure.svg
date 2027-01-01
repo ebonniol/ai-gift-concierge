@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="450" viewBox="0 0 880 450" font-family="Arial,sans-serif">
+<rect width="880" height="450" fill="#f4f8fa"/>
+<text x="40" y="38" font-size="14" fill="#14756c">05   /   GIFT CONCIERGE     +     SYNTHETIC DEMO</text>
+<text x="40" y="81" font-size="29" fill="#18334c">One guest can save several recipients</text>
+<text x="40" y="111" font-size="16" fill="#18334c">Each recipient owns separate facts, gifts and occasions.</text>
+<rect x="40" y="138" width="800" height="60" rx="8" fill="white"/>
+<text x="55" y="175" font-size="19" fill="#14756c">Shopper → recipient</text>
+<text x="295" y="175" font-size="16" fill="#18334c">Opaque owner key · memory controls · local time zone</text>
+<rect x="40" y="212" width="800" height="60" rx="8" fill="white"/>
+<text x="55" y="249" font-size="19" fill="#14756c">Recipient → preference</text>
+<text x="295" y="249" font-size="16" fill="#18334c">Topic · signed strength · source session · review state</text>
+<rect x="40" y="286" width="800" height="60" rx="8" fill="white"/>
+<text x="55" y="323" font-size="19" fill="#14756c">Recipient → gift</text>
+<text x="295" y="323" font-size="16" fill="#18334c">Snapshot · request key · status · reaction</text>
+<rect x="40" y="360" width="800" height="60" rx="8" fill="white"/>
+<text x="55" y="397" font-size="19" fill="#14756c">Recipient → occasion</text>
+<text x="295" y="397" font-size="16" fill="#18334c">Date · annual rule · reminder lead</text>
+</svg>

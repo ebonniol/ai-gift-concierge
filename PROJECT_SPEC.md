@@ -42,3 +42,7 @@ The technical console supports next-card exploration and score inspection. See [
 Recommend when to review gifts using observable evidence and stability. Shoppers can finish early, continue, refine or reset. Build up to three individually feasible alternatives from liked, super-liked and eligible unseen listings. Keep explicit passes out, enforce unique design families, revalidate constraints and explain differences without predicting recipient satisfaction.
 
 Compare fixed and adaptive stopping with ranked, MMR and bounded joint selection. Session choices remain temporary. No checkout or permanent history. See the [implementation](outputs/reports/phase4_implementation_report.md) and [trade-offs](outputs/reports/phase4_handoff.md).
+
+## Phase 5 guest memory
+
+Allow opt-in persistence for a returning browser. Keep temporary constraints local, separate proposals from confirmed facts and filter known given items. Support editable profiles, annual or one-time events, in-app previews, calendar downloads, export and erasure. Preserve the Phase 4 console defaults and analytical alternatives. See [implementation](outputs/reports/phase5_implementation_report.md). Stop before checkout, sharing, accounts and deployment.

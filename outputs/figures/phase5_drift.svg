@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="450" viewBox="0 0 880 450" font-family="Arial,sans-serif">
+<rect width="880" height="450" fill="#f4f8fa"/>
+<text x="40" y="38" font-size="14" fill="#14756c">05   /   GIFT CONCIERGE     +     SYNTHETIC DEMO</text>
+<text x="40" y="81" font-size="29" fill="#18334c">Initial utility as interests change</text>
+<text x="40" y="111" font-size="16" fill="#18334c">Confidence weighting · eight recipients per trajectory · abrupt shift at visit four.</text>
+<text x="34" y="380" font-size="14" fill="#18334c">0.0</text>
+<path d="M85 374H805" stroke="#d4dfe5"/>
+<text x="34" y="329" font-size="14" fill="#18334c">0.25</text>
+<path d="M85 323H805" stroke="#d4dfe5"/>
+<text x="34" y="278" font-size="14" fill="#18334c">0.5</text>
+<path d="M85 272H805" stroke="#d4dfe5"/>
+<text x="34" y="227" font-size="14" fill="#18334c">0.75</text>
+<path d="M85 221H805" stroke="#d4dfe5"/>
+<text x="34" y="176" font-size="14" fill="#18334c">1.0</text>
+<path d="M85 170H805" stroke="#d4dfe5"/>
+<text x="81" y="401" font-size="17" fill="#18334c">1</text>
+<text x="225" y="401" font-size="17" fill="#18334c">2</text>
+<text x="369" y="401" font-size="17" fill="#18334c">3</text>
+<text x="513" y="401" font-size="17" fill="#18334c">4</text>
+<text x="657" y="401" font-size="17" fill="#18334c">5</text>
+<text x="801" y="401" font-size="17" fill="#18334c">6</text>
+<text x="416" y="433" font-size="15" fill="#18334c">Visit</text>
+<text x="85" y="145" font-size="16" fill="#52637a">stable</text>
+<polyline points="85,279.85 229,229.49 373,228.30 517,256.95 661,227.97 805,242.48" fill="none" stroke="#52637a" stroke-width="3"/>
+<circle cx="85" cy="279.85" r="4" fill="#52637a"/>
+<circle cx="229" cy="229.49" r="4" fill="#52637a"/>
+<circle cx="373" cy="228.30" r="4" fill="#52637a"/>
+<circle cx="517" cy="256.95" r="4" fill="#52637a"/>
+<circle cx="661" cy="227.97" r="4" fill="#52637a"/>
+<circle cx="805" cy="242.48" r="4" fill="#52637a"/>
+<text x="280" y="145" font-size="16" fill="#14756c">gradual</text>
+<polyline points="85,318.01 229,276.30 373,286.13 517,293.91 661,301.72 805,267.56" fill="none" stroke="#14756c" stroke-width="3"/>
+<circle cx="85" cy="318.01" r="4" fill="#14756c"/>
+<circle cx="229" cy="276.30" r="4" fill="#14756c"/>
+<circle cx="373" cy="286.13" r="4" fill="#14756c"/>
+<circle cx="517" cy="293.91" r="4" fill="#14756c"/>
+<circle cx="661" cy="301.72" r="4" fill="#14756c"/>
+<circle cx="805" cy="267.56" r="4" fill="#14756c"/>
+<text x="475" y="145" font-size="16" fill="#ba501b">abrupt</text>
+<polyline points="85,313.05 229,244.99 373,252.37 517,321.33 661,304.96 805,273.04" fill="none" stroke="#ba501b" stroke-width="3"/>
+<circle cx="85" cy="313.05" r="4" fill="#ba501b"/>
+<circle cx="229" cy="244.99" r="4" fill="#ba501b"/>
+<circle cx="373" cy="252.37" r="4" fill="#ba501b"/>
+<circle cx="517" cy="321.33" r="4" fill="#ba501b"/>
+<circle cx="661" cy="304.96" r="4" fill="#ba501b"/>
+<circle cx="805" cy="273.04" r="4" fill="#ba501b"/>
+</svg>
