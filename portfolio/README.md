@@ -15,3 +15,7 @@ See the [conversation diagram](diagrams/phase2_conversation.svg) and [synthetic 
 ## Phase 3 local artifacts
 
 Use [aggregate synthetic intervals](evaluation/phase3_metrics.md), [utility](diagrams/phase3_utility.svg), [regret](diagrams/phase3_cumulative.svg), [sensitivity](diagrams/phase3_sensitivity.svg) and [trend comparisons](diagrams/phase3_trend.svg) with the [simulation assumptions](../outputs/reports/phase3_simulation_report.md). Editable diagrams cover [features](diagrams/phase3_features.svg), [updates](diagrams/phase3_learning.svg), [Bayesian credit](diagrams/phase3_bayes.svg) and [exploration](diagrams/phase3_exploration.svg). Regenerate with python -m scripts.phase3_reports after the full benchmark. No retailer content or personal labels are included.
+
+## Phase 4 local artifacts
+
+The [simulated metrics](evaluation/phase4_metrics.md) accompany the [stopping flow](diagrams/phase4_stopping.svg), [optimization model](diagrams/phase4_optimization.svg), [quality curve](diagrams/phase4_quality.svg), [effort comparison](diagrams/phase4_fixed.svg), [stopping distribution](diagrams/phase4_distribution.svg), [diversity trade-off](diagrams/phase4_diversity.svg), [frontier](diagrams/phase4_frontier.svg) and [fictional example](diagrams/phase4_examples.svg). Recreate with python -m scripts.phase4_reports after the Phase 4 simulation. See the [assumptions](../outputs/reports/phase4_stopping_methodology.md).

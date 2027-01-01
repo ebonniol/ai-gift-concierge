@@ -280,3 +280,11 @@ coverage/
 !/outputs/figures/phase3_sensitivity.svg
 !/outputs/figures/phase3_trend.svg
 !/outputs/figures/phase3_utility.svg
+!/outputs/figures/phase4_distribution.svg
+!/outputs/figures/phase4_diversity.svg
+!/outputs/figures/phase4_examples.svg
+!/outputs/figures/phase4_fixed.svg
+!/outputs/figures/phase4_frontier.svg
+!/outputs/figures/phase4_optimization.svg
+!/outputs/figures/phase4_quality.svg
+!/outputs/figures/phase4_stopping.svg

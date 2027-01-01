@@ -21,3 +21,9 @@ The development token grants access to its session. Use local fictional tests on
 The 240 fictional items include themed variants and each has one primary root. Their limited diversity, generated popularity and assigned trend curves constrain interpretation. Category semantics rely on curated vocabulary and TF-IDF. No pretrained embedding comparison, historical effectiveness test, real feedback study or production calibration was possible. Ownership requires reliable identity. Unknown language or missed restrictions may evade extraction. Review the visible structured request.
 
 Historical approval is absent. The local screening path never grants default eligibility. Synthetic scores and paired uncertainty estimates describe only the specified simulation. Family suppression and a repeatable oracle make regret an upper-bound comparison. State is development-only, unencrypted in memory and resets on conversation edits. The administrative choice to gate historical records remains in effect.
+
+## Phase 4
+
+Simulation reflects fictional preferences, not observed customer satisfaction. A simulated manual decision is a proxy. Scores and perturbation stability are uncalibrated. Stability can coexist with poor feedback or an incorrect profile. Confidence-only stopping reached the cap in the UCB reference. There was a measurable utility cost to stopping earlier than 15 swipes.
+
+Exact enumeration covers only a bounded pool. Theme-based families miss some conceptual duplicates. Shortlists may contain fewer than three items. Private history remains unavailable. Results have no live product, fulfillment or purchase implications. No mobile-device, persistent history or human stopping study was conducted.

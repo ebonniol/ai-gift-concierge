@@ -1,10 +1,11 @@
+import { Shortlist, type Decision } from "./Shortlist";
 import { useState } from "react";
 
 type Card = {
   id: string; title: string; price: number; tags: string[]; score: number;
   parts: Record<string, number | null>; scenario: string;
 };
-type Run = {
+type Run = Decision & {
   run_id: string; next: Card | null; ranked: Card[]; remaining: number;
   weights: Record<string, number>; history: unknown[];
   empty?: { code: string; counts: Record<string, number>; suggestions: string[] };
@@ -20,8 +21,10 @@ function Breakdown({item}: {item: Card}) {
 export function Recommendations({token,disabled}: {token:string; disabled:boolean}) {
   const [run,setRun] = useState<Run>();
   const [previous,setPrevious] = useState<Record<string, number>>({});
-  const [policy,setPolicy] = useState("epsilon");
-  const [learner,setLearner] = useState("beta");
+  const [policy,setPolicy] = useState("ucb");
+  const [learner,setLearner] = useState("fixed");
+  const [method,setMethod] = useState("mmr");
+  const [stop,setStop] = useState("hybrid");
   const [ranking,setRanking] = useState("hybrid");
   const [reason,setReason] = useState("");
   const [trend,setTrend] = useState(.06);
@@ -32,15 +35,19 @@ export function Recommendations({token,disabled}: {token:string; disabled:boolea
     if (busy) return;
     setBusy(true);
     setError("");
-    const data = path === "init" ? {policy,learner,trend,ranking}
-      : {action,run_id:run?.run_id,product_id:item?.id,reason: action==="pass" && reason ? reason : null};
+    const version = {run_id:run?.run_id,revision:run?.revision};
+    const data = path === "init" ? {policy,learner,trend,ranking,controls:{stop}}
+      : path==="swipe" ? {...version,action,product_id:item?.id,reason:action==="pass" && reason ? reason : null}
+      : path==="select" ? {...version,product_id:action}
+      : path==="continue" ? version : {...version,options:{method}};
     try {
       const res = await fetch("/api/recommendations/"+path, {
         method:"POST",headers:{"Content-Type":"application/json","X-Session":token},
-        body:path==="reset"?undefined:JSON.stringify(data),
+        body:path==="reset"?JSON.stringify(version):JSON.stringify(data),
       });
       if (!res.ok) throw Error();
-      setPrevious(path==="swipe" && run ? run.weights : {});
+      if (path==="swipe" && run) setPrevious(run.weights);
+      if (path==="reset") setPrevious({});
       setRun(path==="reset"?undefined:await res.json());
       setReason("");
     } catch { setError("Could not update. Reset recommendations and retry."); }
@@ -56,6 +63,8 @@ export function Recommendations({token,disabled}: {token:string; disabled:boolea
         {["beta","fixed","logistic","none"].map(v=><option key={v}>{v}</option>)}</select></label>{" "}
       <label>Policy <select value={policy} onChange={e=>setPolicy(e.target.value)}>
         {["epsilon","greedy","ucb","thompson","random"].map(v=><option key={v}>{v}</option>)}</select></label>
+      <label> Stop rule <select value={stop} onChange={e=>setStop(e.target.value)}>
+        {["hybrid","ranking","preference","confidence","fixed"].map(v=><option key={v}>{v}</option>)}</select></label>
       <p><label>Trend cap {trend.toFixed(2)} <input type="range" min="0" max=".15" step=".01" value={trend}
         onChange={e=>setTrend(Number(e.target.value))}/></label></p>
       <button onClick={()=>submit("init")}>Start recommendations</button>
@@ -63,6 +72,7 @@ export function Recommendations({token,disabled}: {token:string; disabled:boolea
     {error && <p role="alert">{error}</p>}
     {run && <p>{run.history.length} swipes · {run.remaining} unseen candidates</p>}
     {run?.empty && <p role="status">{run.empty.code} {JSON.stringify(run.empty.counts)} {run.empty.suggestions.join(" ")}</p>}
+    {run && <Shortlist run={run} method={method} change={setMethod} submit={submit}/>}
     {item && <article style={{background:"#eff6f5",padding:16,marginBottom:16}}>
       <h3>{item.title} · ${(item.price/100).toFixed(2)}</h3>
       <p>{item.tags.join(", ")} · Simulated trend {item.scenario}</p>

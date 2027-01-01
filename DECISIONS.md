@@ -2,7 +2,7 @@
 
 | Status | Choice | Rationale and alternatives |
 |---|---|---|
-| Approved scope | Independent fictional retailer, local work through Phase 3 | Preserve team credit and leave historical and portfolio repositories untouched |
+| Approved scope | Independent fictional retailer, local work through Phase 4 | Preserve team credit and leave historical and portfolio repositories untouched |
 | Provisional implementation | Vite React TypeScript and FastAPI Pydantic, independently tested | Exercises intended stack without coupling the placeholder to API availability. Defer PWA and storage |
 | Local tooling | uv with Python 3.12.14, Node 26.15.1 and npm 11.21.3 | Available runtimes with successful checks. Lock transitive packages for repeatability. Reassess supported production versions before deployment |
 | Phase 0 proposal | Synthetic products plus separate UCI transaction study | Documented reuse path. Walmart samples need rights checks. Amazon is larger and less directly aligned |
@@ -32,3 +32,10 @@ Use categorical and semantic product representations and weighted hybrid initial
 Bound trend influence through configurable caps. Use reproducible simulations, benchmarking, sensitivity tests and component removals. Keep fictional experiments separate from local historical Walmart evaluation, which requires approved listings and permitted use. No swipe-derived fact becomes permanent automatically.
 
 Implementation choices remain provisional. TF-IDF with taxonomy expansion keeps the demo offline. A fractional independent Beta model shares evidence across active attributes. An in-memory locked run per conversation prevents repeated updates. Keep fixed UCB, fixed greedy and Beta epsilon as comparison arms pending independent validation. No selection of a production policy, terminal rule or final shortlist.
+
+## Phase 4 experimental choices
+
+- Use fixed updates and diagonal contextual UCB as a reference. Retain the other four comparison arms. Stop suggestions never force a shopper to finish.
+- Preserve hard constraints separately from confidence. Use a configurable decay option for uncertain initial cues. Keep a distinct final pool including previously liked items.
+- Provisional console defaults are hybrid stopping and MMR with diversity weight 0.10. The common experimental reference uses exact bounded triple enumeration. No third-party solver is needed for 816 triples.
+- Selection is session-only. Replacing or resuming a list clears the selection. New conversation messages invalidate the recommendation run. No production threshold or measured interaction cost has been approved.

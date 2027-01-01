@@ -35,4 +35,10 @@ Use categorical and semantic product representations and weighted hybrid initial
 
 Bound trend influence through configurable caps. Use reproducible simulations, benchmarking, sensitivity tests and component removals. Keep fictional experiments separate from local historical Walmart evaluation, which requires approved listings and permitted use. No swipe-derived fact becomes permanent automatically.
 
-The technical console supports next-card exploration and score inspection. Phase 4 remains out of scope. See [formulas](outputs/reports/phase3_recommendation_methodology.md) and the [Phase 3 handoff](outputs/reports/phase3_handoff.md).
+The technical console supports next-card exploration and score inspection. See [formulas](outputs/reports/phase3_recommendation_methodology.md) and the [Phase 3 handoff](outputs/reports/phase3_handoff.md).
+
+## Phase 4 decision support
+
+Recommend when to review gifts using observable evidence and stability. Shoppers can finish early, continue, refine or reset. Build up to three individually feasible alternatives from liked, super-liked and eligible unseen listings. Keep explicit passes out, enforce unique design families, revalidate constraints and explain differences without predicting recipient satisfaction.
+
+Compare fixed and adaptive stopping with ranked, MMR and bounded joint selection. Session choices remain temporary. No checkout or permanent history. See the [implementation](outputs/reports/phase4_implementation_report.md) and [trade-offs](outputs/reports/phase4_handoff.md).

@@ -17,3 +17,7 @@ Use tests/development.txt for development and tests/heldout.txt for separate eva
 ## Phase 3
 
 The [simulation protocol](../../outputs/reports/phase3_simulation_report.md) defines metrics and common seed comparisons. Use scripts.benchmark --dev --n 16 for development. Treat evaluated seeds 8000 through 8095 and tests/phase3_fresh.txt as inspected for future work. Keep the archived Phase 2 benchmark separate from re-evaluated regression results.
+
+## Phase 4
+
+Use the [paired stopping protocol](../../outputs/reports/phase4_stopping_methodology.md) with separate development and evaluation trajectories. Seeds 12000 through 12015 and 16000 through 16127 have been inspected. Use fresh seeds for any future confirmatory comparisons. Never treat repeated checkpoints and selector variants as independent replications.

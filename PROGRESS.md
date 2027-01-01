@@ -1,13 +1,14 @@
 # Progress
 
-Phase 3 implemented locally. Stopped for review on 2026-12-31.
+Phase 4 implemented locally on 2026-12-31. Stopped for owner review.
 
 | Phase | Status | Evidence |
 |---|---|---|
-| 0 | Approved | Local environment, API and client |
-| 1 | Implemented | 2,879 historical listings screened separately, 240 fictional demo records, 12 roots |
-| 2 | Approved | Session extraction, mock provider and archived evaluations. All eight known errors now pass as regression cases |
-| 3 | Implemented | 41 configurations, 96 held-out simulation seeds, 37 Python and two frontend tests passed, production build and local API smoke checks passed |
-| 4 | Not started | Requires approval. No convergence threshold, shortlist optimization or retail checkout |
+| 0 | Approved | Local runtime, health and frontend |
+| 1 | Implemented | 2,879 historical listings kept private. 240 fictional demo products across 12 roots |
+| 2 | Approved | Conversational extraction with session isolation |
+| 3 | Approved | Original ranking experiments and benchmark preserved |
+| 4 | Implemented | 128 paired evaluation worlds, five learning and exposure configurations, multiple stopping rules, three shortlist methods and a technical console. 51 Python and 3 frontend tests passed, build and loopback integration verified |
+| 5 | Not started | Requires separate approval |
 
-Historical evaluation remains blocked by missing individual eligibility approvals. No external model or live trends. Review [results](outputs/reports/phase3_benchmark_report.md), [limitations](LIMITATIONS.md) and [handoff](outputs/reports/phase3_handoff.md) before deciding on future work.
+Hybrid review with MMR is provisional. Decide how to value effort, utility and diversity, and whether to plan a human study. Read the [handoff](outputs/reports/phase4_handoff.md) and [limitations](LIMITATIONS.md). No checkout, durable selection history, deployment or publication.

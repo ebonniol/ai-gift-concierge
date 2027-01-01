@@ -26,3 +26,7 @@ The Pydantic types in backend/conversation.py represent transient snapshots, not
 ## Phase 3 runtime subset
 
 ProfileReader provides confirmed likes, dislikes and prior gift identities without any write operation. Engine holds the session-specific candidate mask, derived context, feature weights, uncertainty evidence and current exposure. SwipeEvent carries an opaque run identifier, listing ID, UTC timestamp, action, optional reason, policy, version, pre-feedback rank and score, signed reward and event sequence number. Record these as shopper judgments only. See [API details](../../outputs/reports/phase3_implementation_report.md).
+
+## Phase 4 transient decisions
+
+A decision uses the opaque run_id plus a monotonically increasing revision. Status records swipe step, meaningful evidence, positive count, stable ranks, parameter change, uncertainty, perturbation robustness, coverage and stop reason. A finish event records the chosen method, item IDs, explicit reason, contemporaneous suggestion and step. Shortlist items include simulated price, relevance, feedback bonus, adjusted quality, diversity and explanation. Selection references a currently listed ID and belongs only to the current run. See the [lifecycle](../../outputs/reports/phase4_implementation_report.md).

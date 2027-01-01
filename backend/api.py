@@ -4,7 +4,7 @@ from typing import Protocol
 
 from fastapi import APIRouter, Header, HTTPException
 
-from backend.recommend import Engine
+from backend.shortlist import Discovery
 from backend.conversation import ConversationMessage, ExtractionResult, ShoppingSession, turn
 
 router = APIRouter(prefix="/api")
@@ -28,7 +28,7 @@ class Memory:
 
 store: Store = Memory()
 lock = RLock()
-runs: dict[str, tuple[str, Engine]] = {}
+runs: dict[str, tuple[str, Discovery]] = {}
 
 
 def read(token: str) -> ShoppingSession:

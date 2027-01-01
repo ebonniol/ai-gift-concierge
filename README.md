@@ -2,7 +2,7 @@
 
 A mobile-first gift decision aid by Eloy Bonniol. This independent redevelopment follows a [two-day Walmart case competition team prototype](https://github.com/ebonniol/Walmart-Case-Competition). The original work belongs to that team. This project uses a fresh architecture and a fictional retail concept. It has no official Walmart affiliation.
 
-**Phase 3 implemented locally.** Explore synthetic recommendations and inspect how shopper feedback changes session weights. See [specification](PROJECT_SPEC.md), [status](PROGRESS.md) and [handoff](outputs/reports/phase3_handoff.md).
+**Phase 4 implemented locally.** Explore synthetic gifts, inspect stopping suggestions and compare three shortlist methods. See [specification](PROJECT_SPEC.md), [status](PROGRESS.md) and [handoff](outputs/reports/phase4_handoff.md).
 
 ## Reproduce locally
 
@@ -30,7 +30,7 @@ try {
 }
 ```
 
-Expected results are 37 pytest passes, two Vitest passes, a production build, two 200 responses and `{"status":"ok"}`. The smoke check starts and stops both processes. For interactive use, run the following in separate terminals and stop each with Ctrl+C.
+Expected results are 51 pytest passes, three Vitest passes, a production build, two 200 responses and `{"status":"ok"}`. The smoke check starts and stops both processes. For interactive use, run the following in separate terminals and stop each with Ctrl+C.
 
 ```powershell
 npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --port 15173 --strictPort
@@ -108,7 +108,7 @@ The first command regenerates the fictional demo and local eligibility sidecar, 
 
 Use the two terminals in the conversation section. Send a fictional request, then choose a learner, policy and optional trend cap. Click Start recommendations, inspect the preview, and try Pass, Like or Super-like. Optional pass reasons affect learning. Reset recommendations to compare settings on the same request. Sending a chat message clears the experiment. The synthetic fixture works without historical downloads, an account or a key.
 
-Run from the repository root in PowerShell. If upgrading a Phase 2 checkout, sync the pinned environment first. On Linux use .venv/bin/python instead of the Windows interpreter.
+The following commands regenerate Phase 3 outputs. Skip them for Phase 4. Run from the repository root in PowerShell. If upgrading a Phase 2 checkout, sync the pinned environment first. On Linux use .venv/bin/python instead of the Windows interpreter.
 
 ~~~powershell
 uv pip sync backend/requirements.txt
@@ -121,3 +121,22 @@ $p = '.\.venv\Scripts\python.exe'
 ~~~
 
 The benchmark writes local JSON under outputs/tables. The report command regenerates aggregate reports, diagrams and portfolio metrics, including machine-specific timings. Historical screening stops without an approved private allowlist. See [routes](outputs/reports/phase3_implementation_report.md), [methods](outputs/reports/phase3_recommendation_methodology.md), [simulation](outputs/reports/phase3_simulation_report.md), [benchmark](outputs/reports/phase3_benchmark_report.md), [sensitivity](outputs/reports/phase3_sensitivity_report.md) and [validation](outputs/reports/phase3_validation_report.md).
+
+## Phase 4 shortlist lab
+
+Start the two local servers using the conversation section. Send a fictional request such as "My mom loves cooking and gardening, under $80". Choose Start recommendations. Use Show my recommendations whenever you want, even before swiping. Accept suggested stop records a policy-driven review. Compare Top three, MMR and Joint optimization by choosing a method and regenerating the list.
+
+Select a gift only for this session. Continue exploring clears the list and selection while keeping feedback. A new chat message discards the whole recommendation run. Reset session clears the conversation. These are alternatives, not a bundle. Restrictive requests can yield fewer than three options.
+
+~~~powershell
+$p = '.\.venv\Scripts\python.exe'
+& $p -m scripts.phase4_sim --dev
+& $p -m scripts.phase4_sim
+& $p -m scripts.phase4_reports
+# Optional, while both local servers are running
+& $p -m scripts.phase4_latency
+~~~
+
+Use .venv/bin/python on Linux. Evaluation writes local outputs/tables/phase4.json. The report command regenerates Phase 4 aggregate metrics and diagrams, including machine-specific timings. No prior benchmark regeneration, additional packages, sign-in, dataset download or API key is needed in the prepared environment.
+
+Read the [API](outputs/reports/phase4_implementation_report.md), [stopping rules](outputs/reports/phase4_stopping_methodology.md), [optimization model](outputs/reports/phase4_optimization_methodology.md), [benchmark](outputs/reports/phase4_benchmark_report.md), [sensitivity analysis](outputs/reports/phase4_sensitivity_report.md), [validation](outputs/reports/phase4_validation_report.md) and [handoff](outputs/reports/phase4_handoff.md).
