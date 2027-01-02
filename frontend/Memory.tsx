@@ -24,7 +24,7 @@ const schemas={
 const choices:Record<string,string[]>={mode:["none","confirmed","equal","weighted","decay"],
   polarity:["1","-1"],status:["selected","planned","given","cancelled"]};
 const defaults:Row={annual:true,reminder:true,lead:14,strength:1,polarity:1};
-function Editor({kind,row={},save}:{kind:keyof typeof schemas;row?:Row;save:(data:Row)=>void}){
+export function Editor({kind,row={},save}:{kind:keyof typeof schemas;row?:Row;save:(data:Row)=>void}){
   const request=useRef("");
   return <form style={{padding:8,background:"#f3f6fa"}} onSubmit={e=>{
     e.preventDefault();
@@ -44,7 +44,7 @@ function Editor({kind,row={},save}:{kind:keyof typeof schemas;row?:Row;save:(dat
       const type=["memory","reminders","annual","reminder"].includes(name)?"checkbox":
         name==="day"&&kind==="gifts"?"date":
         "age month day year lead strength weight half_life".split(" ").includes(name)?"number":"text";
-      return <label key={name} style={{display:"inline-block",margin:5}}>{name} {choices[name]?
+      return <label key={name} style={{display:"inline-block",margin:5}}>{{product_id:"Demo listing ID",kind:"Occasion",lead:"Days before",annual:"Repeat yearly",day:"Day",reminder:"In-app reminder",polarity:"Preference",strength:"Strength (0 to 1)",year:"Year (optional if annual)"}[name]??name} {choices[name]?
         <select name={name} defaultValue={String(value)}>{choices[name].map(v=><option key={v} value={v}>{name==="polarity"?(v==="1"?"like":"dislike"):v}</option>)}</select>:
         type==="checkbox"?<input type="checkbox" name={name} defaultChecked={!!value}/>:
         <input name={name} type={type} step="any" defaultValue={String(value)}

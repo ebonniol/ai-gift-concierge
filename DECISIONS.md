@@ -43,3 +43,7 @@ Implementation choices remain provisional. TF-IDF with taxonomy expansion keeps 
 ## Phase 5 | 2027-01-01
 
 Use an owner-scoped SQLite repository, 30-day opaque guest cookie and two-hour idle shopping capability. Store structured observations on request. Confirm in place and never promote a pass to a category dislike. Use provisional confidence weighting at 0.18, with configurable decay and a 180-day reference half-life. Give current explicit roots priority. Filter exact given items independently. Observe leap birthdays on February's last day. Use in-app previews and opt-in calendar alarms. See [evidence](outputs/reports/phase5_longitudinal_evaluation.md).
+
+## Phase 6 | 2027-01-02
+
+Use Ribbon at / and preserve the technical console at /analysis. Route gestures through existing revision-checked mutations. Keep undo unavailable until a full reversal is supported. Use tab storage for the opaque shopping capability and a separate opt-in guest cookie. Bundle original representative studio illustrations with a limited fictional data projection. Verify the browser journey against a temporary database.

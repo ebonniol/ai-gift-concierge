@@ -31,3 +31,7 @@ Exact enumeration covers only a bounded pool. Theme-based families miss some con
 ## Phase 5
 
 Development guests share access with anyone using the same browser profile. Cookie loss can strand data until expiry cleanup. SQLite is local and unencrypted, and one process holds shopping state. Multiple tabs may require refresh after edits. Matching uses English cues, exact names and approximate suggestions. Disambiguation starts fresh. Exact listing/title matching misses equivalent products. Taxonomy roots can conflate topics and old confirmations can anchor scores. Upcoming previews refresh on load or interaction. No background delivery, account recovery or device sync. Calendar imports, real browser interaction and hosted behavior need separate testing. Synthetic effects do not predict retention. See [validation](outputs/reports/phase5_privacy_and_validation_report.md).
+
+## Phase 6
+
+The Chromium walkthrough supersedes the Phase 5 browser testing gap for the shopper path. Physical devices, real speech input, assistive technology, cross-site iframe persistence and external calendar clients remain unverified. Representative images repeat across variants and the five PNG assets total about 11 MB. Category trends are illustrative. The shopper view has no undo, opinion delivery or checkout. Shared or duplicated tabs can show stale state. Refresh after changes elsewhere. See [validation](outputs/reports/phase6_validation_report.md).

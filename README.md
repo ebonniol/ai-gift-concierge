@@ -2,7 +2,7 @@
 
 A mobile-first gift decision aid by Eloy Bonniol. This independent redevelopment follows a [two-day Walmart case competition team prototype](https://github.com/ebonniol/Walmart-Case-Competition). The original work belongs to that team. This project uses a fresh architecture and a fictional retail concept. It has no official Walmart affiliation.
 
-**Phase 5 implemented locally.** Save fictional recipients and return for another occasion. Explore synthetic gifts, inspect stopping suggestions and compare three shortlist methods. See [specification](PROJECT_SPEC.md), [status](PROGRESS.md) and [handoff](outputs/reports/phase5_handoff.md).
+**Phase 6 implemented locally.** Open Ribbon to find a gift. Save fictional recipients and return for another occasion. Explore synthetic gifts, inspect stopping suggestions and compare three shortlist methods. See [specification](PROJECT_SPEC.md), [status](PROGRESS.md) and [handoff](outputs/reports/phase6_handoff.md).
 
 ## Reproduce locally
 
@@ -93,7 +93,7 @@ From the repository root run these in separate PowerShell terminals after enviro
 npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --port 15173 --strictPort
 ~~~
 
-Open http://127.0.0.1:15173/ and try "My dad loves cycling and coffee", "Around $60", then "Avoid cycling equipment". Inspect the constraints and expand the result. Reset clears server state for the current token. Use fictional data. Stop both servers with Ctrl+C. The Vite development proxy forwards /api to port 18080. A static production build would need a separate same-origin proxy.
+Open http://127.0.0.1:15173/analysis and try "My dad loves cycling and coffee", "Around $60", then "Avoid cycling equipment". Inspect the constraints and expand the result. Reset clears server state for the current token. Use fictional data. Stop both servers with Ctrl+C. The Vite development proxy forwards /api to port 18080. A static production build would need a separate same-origin proxy.
 
 Optional dictation may use external browser speech services. Review the consent message before starting. Transcripts are editable and only sent to the app on submission.
 
@@ -139,7 +139,7 @@ $p = '.\.venv\Scripts\python.exe'
 
 Use .venv/bin/python on Linux. Evaluation writes local outputs/tables/phase4.json. The report command regenerates Phase 4 aggregate metrics and diagrams, including machine-specific timings. No prior benchmark regeneration, additional packages, sign-in, dataset download or API key is needed in the prepared environment.
 
-Read the [API](outputs/reports/phase4_implementation_report.md), [stopping rules](outputs/reports/phase4_stopping_methodology.md), [optimization model](outputs/reports/phase4_optimization_methodology.md), [benchmark](outputs/reports/phase4_benchmark_report.md), [sensitivity analysis](outputs/reports/phase4_sensitivity_report.md), [validation](outputs/reports/phase4_validation_report.md) and [handoff](outputs/reports/phase5_handoff.md).
+Read the [API](outputs/reports/phase4_implementation_report.md), [stopping rules](outputs/reports/phase4_stopping_methodology.md), [optimization model](outputs/reports/phase4_optimization_methodology.md), [benchmark](outputs/reports/phase4_benchmark_report.md), [sensitivity analysis](outputs/reports/phase4_sensitivity_report.md), [validation](outputs/reports/phase4_validation_report.md) and [handoff](outputs/reports/phase6_handoff.md).
 
 ## Phase 5 returning recipients
 
@@ -148,3 +148,7 @@ Sync backend/requirements.txt for timezone data. The API initializes private/gue
 Enable recipient memory, create a profile and choose Start gifting. Review explicitly saved suggestions and edit gift status separately. Enable reminders in settings for upcoming events. Reset session preserves saved profiles. Delete all guest data before clearing browser cookies. Keep downloaded exports private.
 
 Follow the [returning shopper demo and restart check](outputs/reports/phase5_handoff.md). The simulation commands in that handoff recreate the [evaluation](outputs/reports/phase5_longitudinal_evaluation.md) and eight diagram pairs. Review [privacy limits](outputs/reports/phase5_privacy_and_validation_report.md) before testing.
+
+## Phase 6 | Ribbon
+
+Run npm ci in frontend after upgrading. Start the same API and Vite servers above. Visit http://127.0.0.1:15173/ for the shopper experience and /analysis for the earlier technical console. No API key is needed. Use fictional data only. See the [user guide](outputs/reports/phase6_user_guide.md), [portfolio gallery](portfolio/phase6.md) and [test and screenshot commands](outputs/reports/phase6_handoff.md).

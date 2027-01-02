@@ -46,3 +46,7 @@ Compare fixed and adaptive stopping with ranked, MMR and bounded joint selection
 ## Phase 5 guest memory
 
 Allow opt-in persistence for a returning browser. Keep temporary constraints local, separate proposals from confirmed facts and filter known given items. Support editable profiles, annual or one-time events, in-app previews, calendar downloads, export and erasure. Preserve the Phase 4 console defaults and analytical alternatives. See [implementation](outputs/reports/phase5_implementation_report.md). Stop before checkout, sharing, accounts and deployment.
+
+## Phase 6 shopper experience
+
+Ribbon is the consumer entry at /. Keep Home, Gift Assistant, Recipients and My Gifts available on mobile and desktop. Support gesture, button and keyboard discovery. Keep recommendation settings and measured results in /analysis. Preserve feasibility, stopping and consent. See [design](outputs/reports/phase6_ux_design_report.md).

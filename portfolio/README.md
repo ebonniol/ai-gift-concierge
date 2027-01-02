@@ -23,3 +23,7 @@ The [simulated metrics](evaluation/phase4_metrics.md) accompany the [stopping fl
 ## Phase 5 local artifacts
 
 [Repeated-visit metrics](evaluation/phase5_metrics.md) and fictional diagrams cover [structure](diagrams/phase5_structure.svg), [workflow](diagrams/phase5_workflow.svg), [evidence](diagrams/phase5_evidence.svg), [evolution](diagrams/phase5_evolution.svg), [quality](diagrams/phase5_quality.svg), [memory](diagrams/phase5_memory.svg), [drift](diagrams/phase5_drift.svg), [occasions](diagrams/phase5_occasions.svg). Recreate with the [handoff](../outputs/reports/phase5_handoff.md).
+
+## Phase 6
+
+[Shopper experience, screenshots, journey and demonstration](phase6.md). Recommended Notebook image: [desktop shortlist](screenshots/phase6_final.png).

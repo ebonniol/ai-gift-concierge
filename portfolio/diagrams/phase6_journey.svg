@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" font-family="Arial,sans-serif" fill="#102954" role="img" aria-label="Gift journey from assistant to saved ideas with optional memory">
+<rect width="980" height="430" rx="28" fill="#edf5ff"/>
+<text x="42" y="50" font-size="16" fill="#074ec8" font-weight="bold">RIBBON   /   SHOPPER JOURNEY</text>
+<text x="42" y="95" font-size="33" font-weight="bold">From a few clues to a gift</text>
+<path d="M100 179H850M600 240v55H350v-55" stroke="#074ec8" stroke-width="3" fill="none"/>
+<path d="M340 254l10-15 10 15" fill="#074ec8"/>
+<g transform="translate(40 126)"><rect width="191" height="114" rx="18" fill="white"/><text x="15" y="29" fill="#074ec8" font-size="15">01</text><text x="15" y="62" font-size="22" font-weight="bold">Home</text><text x="15" y="92" font-size="15">Start or resume</text></g><g transform="translate(275 126)"><rect width="191" height="114" rx="18" fill="#ffda5d"/><text x="15" y="29" fill="#074ec8" font-size="15">02</text><text x="15" y="62" font-size="22" font-weight="bold">Assistant</text><text x="15" y="92" font-size="15">Describe or correct</text></g><g transform="translate(510 126)"><rect width="191" height="114" rx="18" fill="white"/><text x="15" y="29" fill="#074ec8" font-size="15">03</text><text x="15" y="62" font-size="22" font-weight="bold">Discovery</text><text x="15" y="92" font-size="15">Pass, like or star</text></g><g transform="translate(745 126)"><rect width="191" height="114" rx="18" fill="white"/><text x="15" y="29" fill="#074ec8" font-size="15">04</text><text x="15" y="62" font-size="22" font-weight="bold">Shortlist</text><text x="15" y="92" font-size="15">Select or explore</text></g>
+<text x="388" y="283" font-size="16">Refine the request</text>
+<path d="M841 240v84l-9-12m9 12 9-12" fill="none" stroke="#074ec8" stroke-width="3"/>
+<rect x="40" y="330" width="897" height="70" fill="#074ec8" rx="16"/>
+<text x="64" y="372" font-size="19" fill="white">Optional memory     •     Save an idea     →     Review interests     →     Return for an occasion</text>
+</svg>
