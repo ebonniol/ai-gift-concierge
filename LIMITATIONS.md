@@ -35,3 +35,7 @@ Development guests share access with anyone using the same browser profile. Cook
 ## Phase 6
 
 The Chromium walkthrough supersedes the Phase 5 browser testing gap for the shopper path. Physical devices, real speech input, assistive technology, cross-site iframe persistence and external calendar clients remain unverified. Representative images repeat across variants and the five PNG assets total about 11 MB. Category trends are illustrative. The shopper view has no undo, opinion delivery or checkout. Shared or duplicated tabs can show stale state. Refresh after changes elsewhere. See [validation](outputs/reports/phase6_validation_report.md).
+
+## Phase 7
+
+This phase adds opinion links and a simulation to the earlier shopper path. Anonymous invitation management depends on a live shopping session. Links may be forwarded and votes are unverified. Question vocabulary is deliberately narrow. Localhost sharing is for same-machine testing. Neither SMS handoff nor native sharing was exercised on physical devices. Personal notes are local drafts that disappear on navigation. Only simulated item subtotal is supported. Pickup is assumed possible for eligible in-stock fixtures. No payment, reservation, external messaging service, live LLM or production order system exists. See [validation](outputs/reports/phase7_privacy_and_validation_report.md).

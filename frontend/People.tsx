@@ -85,7 +85,7 @@ export function History({
             <span className="mini">
               <Photo item={catalog[String(g.product_id)]} />
             </span>
-            {g.description} · {g.status === "selected" ? "Saved" : g.status} ·{" "}
+            {g.description} · {g.status === "saved" ? "Saved idea" : g.status === "selected" ? "Saved · Selected" : g.status} ·{" "}
             {g.day}
           </summary>
           <p>

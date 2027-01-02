@@ -47,3 +47,7 @@ Use an owner-scoped SQLite repository, 30-day opaque guest cookie and two-hour i
 ## Phase 6 | 2027-01-02
 
 Use Ribbon at / and preserve the technical console at /analysis. Route gestures through existing revision-checked mutations. Keep undo unavailable until a full reversal is supported. Use tab storage for the opaque shopping capability and a separate opt-in guest cookie. Bundle original representative studio illustrations with a limited fictional data projection. Verify the browser journey against a temporary database.
+
+## Phase 7 | 2027-01-02
+
+Use a separate consultation HTML entry and a strict snapshot allowlist. Keep invitation secrets in fragments and request headers, with digests in SQLite. Require distinct owner credentials for management. Treat anonymous voting as advisory. Keep messages short and generic. Use deterministic local templates because the provider mock does not generate notes. Save ideas separately from selection. Reuse gift rows for idempotent simulated plans. Confirming never means given. See [architecture](outputs/reports/phase7_checkout_and_data_architecture.md).

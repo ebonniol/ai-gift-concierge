@@ -28,7 +28,7 @@ try {
   const shot = async (name) => {
     await page.evaluate(() => document.fonts.ready);
     await page.waitForLoadState("networkidle");
-    await page.screenshot({
+    if(!process.env.RIBBON_REGRESSION)await page.screenshot({
       path: "../portfolio/screenshots/phase6_" + name + ".png",
     });
   };
@@ -219,7 +219,7 @@ try {
         ?.offsetTop ?? 0,
     ),
   );
-  await tab.screenshot({
+  if(!process.env.RIBBON_REGRESSION)await tab.screenshot({
     path: "../portfolio/screenshots/phase6_analysis.png",
   });
   const luminance = (rgb) =>

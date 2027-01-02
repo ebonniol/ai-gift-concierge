@@ -26,6 +26,7 @@ import {
   type Row,
 } from "./ShopParts";
 import { People, History, Events } from "./People";
+import { Checkout, Opinions, SaveIdea } from "./Journey";
 
 const destinations = ["Home", "Gift Assistant", "Recipients", "My Gifts"];
 const icons = [House, Sparkles, Users, Gift];
@@ -631,6 +632,10 @@ export function Storefront() {
                         </small>
                         <h2>{p.title}</h2>
                         <b>{money(p.price)}</b>
+                        <small>
+                          {catalog[p.id].tag} · {catalog[p.id].days}-day
+                          simulated delivery
+                        </small>
                         <p>
                           {likes.some(
                             (x) =>
@@ -663,12 +668,30 @@ export function Storefront() {
                             "Select gift"
                           )}
                         </button>
+                        {active && (
+                          <SaveIdea
+                            run={run}
+                            token={token.current}
+                            id={p.id}
+                            refresh={load}
+                          />
+                        )}
                       </article>
                     ))}
                   </div>
                   {choice && (
                     <div className="panel">
                       <h2>You chose {choice.title}</h2>
+                      {session && (
+                        <Checkout
+                          key={run.run_id + choice.id}
+                          run={run}
+                          token={token.current}
+                          session={session}
+                          name={title || "Your recipient"}
+                          refresh={load}
+                        />
+                      )}
                       {active ? (
                         <button
                           className="primary"
@@ -706,16 +729,16 @@ export function Storefront() {
                       </button>
                     )}
                     <button onClick={() => edit()}>Refine request</button>
-                    <button
-                      onClick={() => {
-                        tell(
-                          "Opinion requests are coming later. Nothing was sent.",
-                        );
-                        window.scrollTo(0, 0);
-                      }}
-                    >
-                      Ask for an opinion
-                    </button>
+                    {list.length > 0 && (
+                      <details className="full">
+                        <summary>Help me decide</summary>
+                        <Opinions
+                          key={run.run_id}
+                          run={run}
+                          token={token.current}
+                        />
+                      </details>
+                    )}
                   </div>
                 </>
               )}
@@ -738,6 +761,12 @@ export function Storefront() {
           {page === 3 && (
             <section className="narrow">
               <h1>My Gifts</h1>
+              {(token.current || account.settings) && (
+                <details>
+                  <summary>My invitations</summary>
+                  <Opinions token={token.current} />
+                </details>
+              )}
               {choice && (
                 <button onClick={() => navigate(1)}>
                   Current selection · {choice.title}

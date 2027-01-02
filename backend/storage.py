@@ -50,6 +50,30 @@ MIGRATIONS = [
     CREATE INDEX event_date ON occasions(recipient,month,day);
     CREATE INDEX expiry ON shoppers(expires);
     """,
+    """
+    CREATE TABLE invitations(
+      id TEXT PRIMARY KEY, digest TEXT UNIQUE NOT NULL, manager TEXT NOT NULL,
+      owner TEXT REFERENCES shoppers(id) ON DELETE CASCADE,
+      recipient TEXT REFERENCES recipients(id) ON DELETE CASCADE,
+      created TEXT NOT NULL, expires TEXT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0,
+      message TEXT NOT NULL, choices TEXT NOT NULL);
+    CREATE INDEX invites_owner ON invitations(manager);
+    CREATE INDEX invites_expiry ON invitations(expires);
+    CREATE TABLE votes(
+      invitation TEXT NOT NULL REFERENCES invitations(id) ON DELETE CASCADE,
+      reviewer TEXT NOT NULL, choice INTEGER NOT NULL CHECK(choice BETWEEN 0 AND 2),
+      comment TEXT NOT NULL, modified TEXT NOT NULL, PRIMARY KEY(invitation,reviewer));
+    CREATE TABLE gift_states(
+      id TEXT PRIMARY KEY, recipient TEXT NOT NULL REFERENCES recipients(id) ON DELETE CASCADE,
+      request_id TEXT NOT NULL, product_id TEXT, description TEXT NOT NULL, occasion TEXT,
+      status TEXT NOT NULL CHECK(status IN ('saved','selected','planned','given','cancelled')),
+      day TEXT NOT NULL, notes TEXT, reaction TEXT, created TEXT NOT NULL, modified TEXT NOT NULL,
+      UNIQUE(recipient,request_id));
+    INSERT INTO gift_states SELECT * FROM gifts;
+    DROP TABLE gifts;
+    ALTER TABLE gift_states RENAME TO gifts;
+    CREATE INDEX gift_date ON gifts(recipient,day);
+    """,
 ]
 
 
@@ -141,6 +165,7 @@ class SQLite:
             for n, script in enumerate(MIGRATIONS[version:],version+1):
                 db.executescript(f"BEGIN IMMEDIATE;{script} PRAGMA user_version={n};COMMIT;")
             db.execute("DELETE FROM shoppers WHERE expires<=?",(now(),))
+            db.execute("DELETE FROM invitations WHERE expires<=?",(now(),))
             db.commit()
 
     def connect(self):

@@ -1,0 +1,117 @@
+.shop .journey label,
+.shop.journey label {
+  display: block;
+  max-width: 100%;
+  text-transform: none;
+  margin: 14px 0;
+  font-weight: 600;
+}
+.shop .journey input,
+.shop .journey select,
+.shop .journey textarea,
+.shop.journey textarea {
+  width: 100%;
+  display: block;
+  margin-top: 6px;
+  font-weight: 400;
+}
+.shop .journey input[type="radio"],
+.shop.journey input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  flex: none;
+  accent-color: var(--blue);
+  margin: 0;
+}
+.shop.journey .ballot,
+.shop .journey .ballot,
+.orderItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line);
+  padding: 12px;
+  background: white;
+  border-radius: 16px;
+  cursor: pointer;
+}
+.shop .journey .ballot:has(:checked),
+.shop.journey .ballot:has(:checked) {
+  outline: 2px solid var(--blue);
+  background: #edf5ff;
+}
+.ballot .photo,
+.orderItem .photo {
+  width: clamp(72px, 21vw, 112px);
+  flex: none;
+  border-radius: 12px;
+}
+.shop.journey .brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 14px 0 26px;
+}
+.shop.journey form:not(.composer) {
+  background: white;
+  padding: 0;
+}
+.shop.journey .narrow {
+  max-width: 600px;
+  padding-bottom: 32px;
+}
+.shop .journey blockquote {
+  padding: 18px;
+  border-radius: 14px;
+  background: #fff5d3;
+  margin: 15px 0;
+  white-space: pre-wrap;
+}
+.shop .journey .line {
+  margin: 14px 0;
+}
+.shop .journey .line label {
+  margin: 0;
+}
+.shop .journey .primary.full,
+.orderItem {
+  margin: 16px 0;
+}
+.shop .journey fieldset {
+  padding-bottom: 5px;
+}
+.shop .journey svg {
+  vertical-align: middle;
+}
+#order {
+  scroll-margin: 60px;
+}
+.panel:has(#order[data-open="true"]) > #order ~ *,
+.panel:has(#order[data-open="true"]) + .chips {
+  display: none;
+}
+.panel:has(#order[data-open="true"]) {
+  max-width: 630px;
+  margin: 16px auto;
+}
+.shop .journey .welcome {
+  margin-top: 18px;
+}
+.shop.journey form:not(.composer) .full {
+  margin-bottom: 16px;
+}
+.shop .finals .full + .full {
+  margin-top: 2px;
+}
+.shop button:disabled {
+  opacity: 0.72;
+}
+@media (max-width: 500px) {
+  .shop .journey .line label {
+    width: 100%;
+  }
+  .shop .journey .line button {
+    max-width: 100%;
+  }
+}

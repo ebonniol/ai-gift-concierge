@@ -61,7 +61,7 @@ class Gift(Model):
     description: str=Field(max_length=250)
     occasion: Short | None=None
     day: date
-    status: Literal["selected","planned","given","cancelled"]
+    status: Literal["saved","selected","planned","given","cancelled"]
     notes: str | None=None
     reaction: str | None=None
 
@@ -161,7 +161,8 @@ def export_data(response: Response):
         data=settings(db)
         data.pop("digest")
         response.headers["Content-Disposition"]='attachment; filename="gift-memory.json"'
-        return dict(shopper=data,recipients=[view(db,p["id"]) for p in db.list("recipients")])
+        from backend.consult import owned
+        return dict(shopper=data,consultations=owned(db.db,guest.owner()),recipients=[view(db,p["id"]) for p in db.list("recipients")])
 
 
 @router.delete("")
@@ -290,7 +291,10 @@ def capture(x_session: str=Header(),save_selection: Revision | None=None):
             day=datetime.now(ZoneInfo(settings(db)["zone"])).date()
             gift=AddGift(request_id=save_selection.run_id+"-"+e.selected,product_id=e.selected,
                          description="Selected idea",day=day,status="selected",occasion=state.request.occasion.kind)
-            if not any(g["request_id"]==gift.request_id for g in db.list("gifts",rid)):
+            previous=next((g for g in db.list("gifts",rid) if g["request_id"]==gift.request_id),None)
+            if previous and previous["status"]=="saved":
+                db.update("gifts",previous["id"],dict(status="selected",modified=now()))
+            if not previous:
                 db.insert("gifts",dict(snapshot_gift(gift),recipient=rid,created=now(),modified=now()))
         seen={(r["session_id"],r["topic"]) for r in db.list("preferences",rid)}
         signals={}
@@ -401,7 +405,7 @@ def upcoming():
             ids=sorted((i for i in range(len(scores)) if e.valid[i]),key=lambda i:-scores[i])
             result.append(dict(schedule,event=event["id"],recipient=p["id"],name=p["name"],kind=event["kind"],
                                previous=[g["description"] for g in p["gifts"] if g["status"]=="given"],
-                               saved_ideas=[g["description"] for g in p["gifts"] if g["status"] in ("selected","planned")],
+                               saved_ideas=[g["description"] for g in p["gifts"] if g["status"] in ("saved","selected","planned")],
                                ideas=[e.cat.rows[i]["title"] for i in ids[:3]]))
         return sorted(result,key=lambda r:r["on"])
 

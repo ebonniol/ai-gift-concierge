@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 467" font-family="Arial,sans-serif" role="img" aria-label="One shortlist, two paths">
+<rect width="100%" height="100%" rx="25" fill="#edf5ff"/>
+<text x="38" y="40" font-size="15" fill="#074ec8" font-weight="bold">RIBBON    /    07    /    LOCAL SIMULATION</text>
+<text x="38" y="82" font-size="34" font-weight="bold" fill="#102954">One shortlist, two paths</text>
+<g transform="translate(38 110)">
+<rect width="914" height="67" rx="14" fill="white"/>
+<rect width="246" height="67" rx="14" fill="#074ec8"/>
+<text x="16" y="40" font-size="18" font-weight="bold" fill="white">01   Shopper</text>
+<text x="267" y="40" font-size="17" fill="#102954">Review up to three eligible ideas. Choose now or invite a reviewer.</text>
+</g>
+<g transform="translate(38 193)">
+<rect width="914" height="67" rx="14" fill="white"/>
+<rect width="246" height="67" rx="14" fill="#074ec8"/>
+<text x="16" y="40" font-size="18" font-weight="bold" fill="white">02   Reviewer</text>
+<text x="267" y="40" font-size="17" fill="#102954">Open the link independently. Pick a design and optionally explain why.</text>
+</g>
+<g transform="translate(38 276)">
+<rect width="914" height="67" rx="14" fill="white"/>
+<rect width="246" height="67" rx="14" fill="#074ec8"/>
+<text x="16" y="40" font-size="18" font-weight="bold" fill="white">03   Shopper</text>
+<text x="267" y="40" font-size="17" fill="#102954">Refresh feedback. Votes never change ranking or dictate selection.</text>
+</g>
+<g transform="translate(38 359)">
+<rect width="914" height="67" rx="14" fill="white"/>
+<rect width="246" height="67" rx="14" fill="#ffda5d"/>
+<text x="16" y="40" font-size="18" font-weight="bold" fill="#102954">04   Simulation</text>
+<text x="267" y="40" font-size="17" fill="#102954">Select a gift, recheck eligibility, edit the note and confirm a plan.</text>
+</g>
+</svg>

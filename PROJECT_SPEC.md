@@ -50,3 +50,7 @@ Allow opt-in persistence for a returning browser. Keep temporary constraints loc
 ## Phase 6 shopper experience
 
 Ribbon is the consumer entry at /. Keep Home, Gift Assistant, Recipients and My Gifts available on mobile and desktop. Support gesture, button and keyboard discovery. Keep recommendation settings and measured results in /analysis. Preserve feasibility, stopping and consent. See [design](outputs/reports/phase6_ux_design_report.md).
+
+## Phase 7 decision completion
+
+Support optional anonymous opinions using expiring, revocable invitation links with price-free snapshots. Keep selection independent of votes. Offer local editable templates or a manual gift note. Revalidate before confirming simulated pickup or delivery. Store only planned history with consent. Preserve independent temporary use and the analysis route. See [implementation](outputs/reports/phase7_implementation_report.md).

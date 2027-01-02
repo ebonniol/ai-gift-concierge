@@ -27,3 +27,7 @@ The [simulated metrics](evaluation/phase4_metrics.md) accompany the [stopping fl
 ## Phase 6
 
 [Shopper experience, screenshots, journey and demonstration](phase6.md). Recommended Notebook image: [desktop shortlist](screenshots/phase6_final.png).
+
+## Phase 7 integration
+
+[Collaboration, notes and simulated checkout](phase7.md) extends the Phase 6 shortlist story with a price-free reviewer view and a retry-safe planned gift. All assets remain local.

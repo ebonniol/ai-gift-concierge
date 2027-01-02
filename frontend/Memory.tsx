@@ -22,7 +22,7 @@ const schemas={
   occasions:"kind month day year annual lead reminder"
 };
 const choices:Record<string,string[]>={mode:["none","confirmed","equal","weighted","decay"],
-  polarity:["1","-1"],status:["selected","planned","given","cancelled"]};
+  polarity:["1","-1"],status:["selected","saved","planned","given","cancelled"]};
 const defaults:Row={annual:true,reminder:true,lead:14,strength:1,polarity:1};
 export function Editor({kind,row={},save}:{kind:keyof typeof schemas;row?:Row;save:(data:Row)=>void}){
   const request=useRef("");

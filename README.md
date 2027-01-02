@@ -2,7 +2,7 @@
 
 A mobile-first gift decision aid by Eloy Bonniol. This independent redevelopment follows a [two-day Walmart case competition team prototype](https://github.com/ebonniol/Walmart-Case-Competition). The original work belongs to that team. This project uses a fresh architecture and a fictional retail concept. It has no official Walmart affiliation.
 
-**Phase 6 implemented locally.** Open Ribbon to find a gift. Save fictional recipients and return for another occasion. Explore synthetic gifts, inspect stopping suggestions and compare three shortlist methods. See [specification](PROJECT_SPEC.md), [status](PROGRESS.md) and [handoff](outputs/reports/phase6_handoff.md).
+**Phase 7 implemented locally.** Open Ribbon to find a gift. Save fictional recipients and return for another occasion. Explore synthetic gifts, inspect stopping suggestions and compare three shortlist methods. See [specification](PROJECT_SPEC.md), [status](PROGRESS.md) and [handoff](outputs/reports/phase7_handoff.md).
 
 ## Reproduce locally
 
@@ -139,7 +139,7 @@ $p = '.\.venv\Scripts\python.exe'
 
 Use .venv/bin/python on Linux. Evaluation writes local outputs/tables/phase4.json. The report command regenerates Phase 4 aggregate metrics and diagrams, including machine-specific timings. No prior benchmark regeneration, additional packages, sign-in, dataset download or API key is needed in the prepared environment.
 
-Read the [API](outputs/reports/phase4_implementation_report.md), [stopping rules](outputs/reports/phase4_stopping_methodology.md), [optimization model](outputs/reports/phase4_optimization_methodology.md), [benchmark](outputs/reports/phase4_benchmark_report.md), [sensitivity analysis](outputs/reports/phase4_sensitivity_report.md), [validation](outputs/reports/phase4_validation_report.md) and [handoff](outputs/reports/phase6_handoff.md).
+Read the [API](outputs/reports/phase4_implementation_report.md), [stopping rules](outputs/reports/phase4_stopping_methodology.md), [optimization model](outputs/reports/phase4_optimization_methodology.md), [benchmark](outputs/reports/phase4_benchmark_report.md), [sensitivity analysis](outputs/reports/phase4_sensitivity_report.md), [validation](outputs/reports/phase4_validation_report.md) and [handoff](outputs/reports/phase7_handoff.md).
 
 ## Phase 5 returning recipients
 
@@ -152,3 +152,9 @@ Follow the [returning shopper demo and restart check](outputs/reports/phase5_han
 ## Phase 6 | Ribbon
 
 Run npm ci in frontend after upgrading. Start the same API and Vite servers above. Visit http://127.0.0.1:15173/ for the shopper experience and /analysis for the earlier technical console. No API key is needed. Use fictional data only. See the [user guide](outputs/reports/phase6_user_guide.md), [portfolio gallery](portfolio/phase6.md) and [test and screenshot commands](outputs/reports/phase6_handoff.md).
+
+## Phase 7 | Get an opinion and plan a gift
+
+Use the normal local servers above. Review picks and choose Help me decide to create a price-free invitation. Paste the copied link in another private browser window on the same computer. Treat the link as private. Revoke it after testing. No text is sent automatically. Select any gift and choose Simulated checkout to try a manual message or a local template. Confirmation records a plan for a saved profile or a temporary result without memory.
+
+See the [manual walkthrough and test commands](outputs/reports/phase7_handoff.md), [privacy limits](outputs/reports/phase7_privacy_and_validation_report.md) and [portfolio integration summary](portfolio/phase7.md). The API upgrades local SQLite files to schema 3 automatically. Keep backups private.

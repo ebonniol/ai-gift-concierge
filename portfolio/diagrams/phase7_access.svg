@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 550" font-family="Arial,sans-serif" role="img" aria-label="Who can see what?">
+<rect width="100%" height="100%" rx="25" fill="#edf5ff"/>
+<text x="38" y="40" font-size="15" fill="#074ec8" font-weight="bold">RIBBON    /    07    /    LOCAL SIMULATION</text>
+<text x="38" y="82" font-size="34" font-weight="bold" fill="#102954">Who can see what?</text>
+<g transform="translate(38 110)">
+<rect width="914" height="67" rx="14" fill="white"/>
+<rect width="246" height="67" rx="14" fill="#074ec8"/>
+<text x="16" y="40" font-size="18" font-weight="bold" fill="white">Owner → API</text>
+<text x="267" y="40" font-size="17" fill="#102954">Session and guest checks authorize creation, feedback and revocation.</text>
+</g>
+<g transform="translate(38 193)">
+<rect width="914" height="67" rx="14" fill="white"/>
+<rect width="246" height="67" rx="14" fill="#074ec8"/>
+<text x="16" y="40" font-size="18" font-weight="bold" fill="white">API → SQLite</text>
+<text x="267" y="40" font-size="17" fill="#102954">Save a token digest, expiry, message and price-free choice snapshots.</text>
+</g>
+<g transform="translate(38 276)">
+<rect width="914" height="67" rx="14" fill="white"/>
+<rect width="246" height="67" rx="14" fill="#074ec8"/>
+<text x="16" y="40" font-size="18" font-weight="bold" fill="white">Link → Reviewer</text>
+<text x="267" y="40" font-size="17" fill="#102954">The fragment stays out of the request URL. A header carries the secret.</text>
+</g>
+<g transform="translate(38 359)">
+<rect width="914" height="67" rx="14" fill="white"/>
+<rect width="246" height="67" rx="14" fill="#074ec8"/>
+<text x="16" y="40" font-size="18" font-weight="bold" fill="white">Reviewer → API</text>
+<text x="267" y="40" font-size="17" fill="#102954">Validate the link again. Record one vote per browser key and invitation.</text>
+</g>
+<g transform="translate(38 442)">
+<rect width="914" height="67" rx="14" fill="white"/>
+<rect width="246" height="67" rx="14" fill="#ffda5d"/>
+<text x="16" y="40" font-size="18" font-weight="bold" fill="#102954">Deletion → SQLite</text>
+<text x="267" y="40" font-size="17" fill="#102954">Removing a linked profile or guest cascades to invitations and votes.</text>
+</g>
+</svg>

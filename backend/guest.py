@@ -25,6 +25,7 @@ class Binding:
     owner: str | None
     recipient: str | None=None
     session_id: str=field(default_factory=uid)
+    receipts: dict=field(default_factory=dict)
     temporary: bool=False
     touched: float=field(default_factory=monotonic)
 
@@ -67,6 +68,7 @@ async def boundary(request,call_next):
     try:
         response=await call_next(request)
         response.headers["Cache-Control"]="no-store"
+        response.headers["Referrer-Policy"]="no-referrer"
         return response
     finally:
         active.reset(a)
